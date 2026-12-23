@@ -1,0 +1,10 @@
+{
+  "name": "ORING administracija",
+  "short_name": "ORING",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#020f2b",
+  "icons": [{ "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }]
+}

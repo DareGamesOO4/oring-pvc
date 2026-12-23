@@ -1,0 +1,253 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { simulator } from "../simulator.mjs";
+import { keys, defaults, products, ui, tr } from "../texts.js";
+
+const host = "http://localhost";
+async function instance(t, local = true) {
+  const { mf, db } = await simulator({ local });
+  t.after(() => mf.dispose());
+  const req = async (path, body, cookie = "", origin = host) => {
+    const headers = { Origin: origin, "X-Oring": "1", Cookie: cookie };
+    if (body instanceof FormData || body instanceof Blob) {
+      const serialized = new Response(body);
+      headers["Content-Type"] = serialized.headers.get("Content-Type");
+      body = new Uint8Array(await serialized.arrayBuffer());
+    } else if (body && typeof body !== "string") body = JSON.stringify(body);
+    const response = await mf.dispatchFetch(host + path, {
+      method: body ? "POST" : "GET",
+      headers,
+      body,
+    });
+    return new Response(await response.arrayBuffer(), {
+      status: response.status,
+      headers: response.headers,
+    });
+  };
+  const login = async (role) => {
+    const r = await req("/api/login", "test-" + role);
+    assert.equal(r.status, 200);
+    return r.headers.get("Set-Cookie").split(";")[0];
+  };
+  const panel = async (cookie) =>
+    (await req("/api/panel", undefined, cookie)).json();
+  return { req, db, login, panel };
+}
+function form(rows = [], nonce = randomUUID()) {
+  let data = new FormData();
+  for (let [k, v] of Object.entries({
+    name: "Test",
+    phone: "+381600000000",
+    type: "biz",
+    locale: "de",
+    consent: "on",
+    nonce,
+    rows: JSON.stringify(rows),
+  }))
+    data.set(k, v);
+  return data;
+}
+test("all languages, catalog, route links, metadata and asset responses", async (t) => {
+  const { req } = await instance(t);
+  for (const [id, value] of Object.entries(ui))
+    assert.equal(value.split("|").length, 5, id);
+  for (const p of products)
+    for (const l of keys) assert.ok(tr(p.title, l) && tr(p.body, l));
+  const xml = await (await req("/sitemap.xml")).text();
+  const routes = [...xml.matchAll(/<loc>http:\/\/localhost(.*?)<\/loc>/g)].map(
+    (x) => x[1],
+  );
+  assert.equal(routes.length, 90);
+  for (let path of routes) {
+    const r = await req(path);
+    assert.equal(r.status, 200, path);
+    const html = await r.text();
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
+    assert.equal((html.match(/hreflang=/g) || []).length, 6);
+    assert.ok(!html.includes("test-owner"));
+    assert.match(html, /rel="canonical"/);
+  }
+  for (const path of new Set([
+    "/app.js",
+    "/base.css",
+    "/panel.js",
+    defaults.logo,
+    defaults.hero,
+    ...products.map((p) => p.image),
+  ]))
+    assert.equal((await req(path)).status, 200, path);
+  assert.equal((await req("/sr/not-found")).status, 404);
+});
+test("quick and detailed requests, duplicate retry, attachments and roles", async (t) => {
+  const { req, login, panel } = await instance(t);
+  const owner = await login("owner"),
+    sales = await login("sales"),
+    editor = await login("editor");
+  assert.equal((await req("/api/panel")).status, 401);
+  assert.equal(
+    (await req("/api/inquiry", form(), "", "https://example.org")).status,
+    403,
+  );
+  assert.equal((await req("/api/inquiry", form())).status, 201);
+  const body = form([
+    {
+      id: "pvc",
+      width: 111.5,
+      height: 152,
+      quantity: 2,
+      profile: "1",
+      hardware: "0",
+    },
+    { id: "sigurnosna", size: "0", how: "1" },
+  ]);
+  const pdf = Buffer.concat([
+    Buffer.from("%PDF-1.4\n"),
+    Buffer.alloc(1200000, 65),
+  ]);
+  body.append(
+    "attachment",
+    new Blob([pdf], { type: "application/pdf" }),
+    "example.pdf",
+  );
+  const first = await req("/api/inquiry", body);
+  assert.equal(first.status, 201);
+  assert.deepEqual(
+    await first.json(),
+    await (await req("/api/inquiry", body)).json(),
+  );
+  const a = await panel(sales);
+  assert.equal(a.leads.length, 2);
+  assert.equal(a.staff, undefined);
+  assert.equal(a.c, undefined);
+  const [r] = a.leads;
+  assert.match(r.openings[0], /111.5 × 152 cm.*6 komora.*MACO/);
+  assert.match(r.openings[1], /90 × 202 cm.*Desno/);
+  const resource = "/api/private/" + r.files[0];
+  assert.equal((await req(resource)).status, 401);
+  assert.equal((await req(resource, undefined, editor)).status, 403);
+  assert.equal((await req("/media/" + r.files[0])).status, 404);
+  assert.equal((await panel(editor)).leads, undefined);
+  const download = await req(resource, undefined, sales);
+  assert.equal(download.status, 200);
+  assert.deepEqual(Buffer.from(await download.arrayBuffer()), pdf);
+  assert.equal(
+    (await req("/api/status", { id: r.id, state: "U obradi" }, sales)).status,
+    200,
+  );
+  assert.equal((await panel(owner)).leads[0].state, "U obradi");
+  assert.equal((await req("/api/delete", { id: r.id }, sales)).status, 403);
+  assert.equal((await req("/api/delete", { id: r.id }, owner)).status, 200);
+  assert.equal((await req(resource, undefined, sales)).status, 404);
+  assert.equal(
+    (await req("/api/inquiry", form([{ id: "sigurnosna", size: "3" }]))).status,
+    400,
+  );
+  const bad = form();
+  bad.append(
+    "attachment",
+    new Blob(["invalid file example"], { type: "image/jpeg" }),
+    "bad.jpg",
+  );
+  assert.equal((await req("/api/inquiry", bad)).status, 400);
+  assert.equal(
+    (await req("/api/inquiry", form(Array(11).fill({ id: "pvc" })))).status,
+    400,
+  );
+});
+test("owner, editor, drafts, publication, conflicts, restore and rotation", async (t) => {
+  const { req, login, panel } = await instance(t);
+  const owner = await login("owner"),
+    sales = await login("sales"),
+    editor = await login("editor");
+  const c = {
+    ...defaults,
+    copy: { hero: "Test nacrt" },
+    items: { pvc: { hidden: true, title: "skriveno" } },
+  };
+  const save = (who, rev, publish = false, restore) =>
+    req("/api/save", { c, rev, publish, restore }, who);
+  assert.equal((await save(sales, 0)).status, 403);
+  assert.equal(
+    (
+      await req(
+        "/api/save",
+        { c: { ...c, email: "test@example.org" }, rev: 0 },
+        editor,
+      )
+    ).status,
+    403,
+  );
+  assert.equal((await save(editor, 0)).status, 200);
+  assert.ok(!(await (await req("/sr")).text()).includes("Test nacrt"));
+  assert.equal((await save(owner, 0, true)).status, 409);
+  assert.equal((await save(owner, 1, true)).status, 200);
+  const live = await (await req("/sr")).text();
+  assert.ok(live.includes("Test nacrt") && !live.includes("skriveno"));
+  assert.equal((await req("/sr/pvc")).status, 404);
+  c.copy.hero = "drugi";
+  assert.equal((await save(owner, 2, true)).status, 200);
+  assert.equal((await save(owner, 3, false, 2)).status, 200);
+  assert.equal((await panel(owner)).c.copy.hero, "Test nacrt");
+  assert.ok((await (await req("/sr")).text()).includes("drugi"));
+  assert.equal(
+    (await req("/api/rotate", { key: randomUUID() + randomUUID() }, owner))
+      .status,
+    200,
+  );
+  assert.equal((await req("/api/panel", undefined, owner)).status, 401);
+});
+test("production fails closed without Turnstile configuration", async (t) => {
+  const { req } = await instance(t, false);
+  assert.equal((await req("/api/inquiry", form())).status, 503);
+});
+test("staged gallery assets and team access", async (t) => {
+  const { req, panel, login } = await instance(t);
+  const owner = await login("owner"),
+    editor = await login("editor"),
+    sales = await login("sales");
+  const file = new Blob([readFileSync("../public/oring.webp")], {
+    type: "image/webp",
+  });
+  const uploaded = await req("/api/upload", file, editor);
+  assert.equal(uploaded.status, 200);
+  const { url } = await uploaded.json();
+  assert.equal((await req(url)).status, 404);
+  assert.equal((await req(url, undefined, sales)).status, 404);
+  assert.equal((await req(url, undefined, editor)).status, 200);
+  const c = {
+    ...defaults,
+    projects: [
+      {
+        id: "projekat-" + randomUUID(),
+        title: "Test",
+        body: "",
+        kind: "",
+        year: "2026",
+        place: "Niš",
+        images: [url],
+        product: "pvc",
+        visible: true,
+      },
+    ],
+  };
+  assert.equal(
+    (await req("/api/save", { c, rev: 0, publish: true }, editor)).status,
+    200,
+  );
+  assert.equal((await req(url)).status, 200);
+  assert.equal((await req("/sr/radovi")).status, 200);
+  const data = { label: "example@example.org", role: "sales" };
+  assert.equal((await req("/api/team", data, editor)).status, 403);
+  const { key } = await (await req("/api/team", data, owner)).json();
+  const cookie = (await req("/api/login", key)).headers
+    .get("set-cookie")
+    .split(";")[0];
+  assert.equal((await panel(cookie)).role, "sales");
+  const remove = (await panel(owner)).staff.find(
+    (x) => x.label === data.label,
+  ).id;
+  assert.equal((await req("/api/team", { remove }, owner)).status, 200);
+  assert.equal((await req("/api/panel", undefined, cookie)).status, 401);
+});

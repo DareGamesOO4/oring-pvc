@@ -1,0 +1,14 @@
+{
+  "name": "oring",
+  "main": "dist/worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "oring-web", "database_id": "fa77f070-ca06-43f9-824d-bd75fcedec77" }
+  ],
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["17 * * * *"] }
+}
