@@ -25,3 +25,7 @@ Za proveru tipova pokrenite `npx tsc --noEmit`. Za detalje o razvojnom okruženj
 - Panel koristi prijavu kroz ChatGPT Sites. Pri prvom povezivanju vlasnika, `ORING_OWNER_EMAIL` se podešava u okruženju servera. Nikada ne unosite tajne ili podatke kupaca u Git.
 - Aplikacija zahteva serversko okruženje. GitHub Pages ne izvršava API, autentifikaciju i upis u bazu. Za samostalni hosting je neophodno obezbediti pouzdanu proveru identiteta na serveru i ukloniti korisnički prosleđena zaglavlja identiteta pre obrade zahteva.
 - Slanje koda na GitHub ne menja objavljeni sajt u ChatGPT Sites.
+
+### Provera upita
+
+U katalogu odaberite proizvod i otvorite ponudu. Obrazac treba da ponudi izabrani proizvod. Proverite slanje na lokalnoj bazi sa merama i bez njih, uklanjanje reda i kombinovanje različitih proizvoda. Moguće je dodati do deset redova sa širinom, visinom i brojem komada. Mere ulaze u polje poruke zajedno sa napomenom. Za različite proizvode u evidenciji se prikazuje „Više proizvoda“.

@@ -150,3 +150,70 @@ footer .logo{width:103px;height:auto}
 }
 @media(max-width:360px){.phone{padding:0 8px;font-size:.8rem}.logo{width:80px}.ctas .btn{font-size:.85rem;padding-inline:9px}.progress>div{width:80px}.hero h1{font-size:10.5vw}.products button{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after,*:before{transition:none!important;animation:none!important}}
+
+/* Brz pristup ponudi */
+.skip{position:fixed;top:-100px;left:20px;z-index:25;background:white;padding:12px}
+.skip:focus{top:12px}
+.nav-actions,.nav-offer,.cycle,.cycle button,.product-head,.measure-title,.add-opening,.remove-opening{display:flex;align-items:center}
+.nav-actions{gap:20px}
+.nav-actions .phone{padding:0;background:none;color:var(--ink)}
+.nav-actions .phone:hover{color:var(--accent)}
+.nav-offer{background:var(--ink);color:#fff;gap:12px;min-height:46px;padding:10px 19px;font-weight:700;border-radius:var(--rad)}
+.nav-offer:hover{background:var(--accent)}
+.hero .btn:not(.outline){box-shadow:0 4px 16px #061c421f}
+.products{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.products .chosen:after{content:'';position:absolute;bottom:-33px;left:15%;width:70%;height:3px;background:var(--accent)}
+.product-head,.cycle{gap:12px;flex-wrap:wrap}
+.product-head{justify-content:space-between}
+.cycle{font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums}
+.cycle button{height:42px;width:42px;justify-content:center;border:1px solid #bfcbdd;border-radius:50%}
+.cycle button:hover{background:var(--ink);color:#fff}
+.detail .cover{aspect-ratio:1.19}
+.grid-pics button strong{position:absolute;inset:auto 0 0;text-align:left;padding:64px 60px 21px 20px;background:linear-gradient(transparent,#03132be0);color:#fff}
+.grid-pics span{z-index:1}
+#upit{scroll-margin-top:24px;min-width:0}
+.form-title{font-size:1.35rem;font-weight:700;letter-spacing:-.035em}
+.measurements{background:var(--soft);border-radius:9px;padding:16px;min-width:0}
+.measure-title{font-weight:700;gap:8px;flex-wrap:wrap}
+.measure-title span{margin-left:auto;font-weight:400;font-size:.82rem;color:var(--muted)}
+.measurements p{font-size:.89rem;color:var(--muted);margin-top:12px}
+.measurements fieldset{min-width:0;margin:16px 0 0;border:0;border-top:1px solid #cbd5df;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:10px 0 0}
+.measurements legend{font-size:.92rem;font-weight:bold;padding:0 10px 0 0}
+.measurements select{appearance:auto;padding-right:4px}
+.measurements input[type=number]{padding-inline:8px}
+.measurements label{font-size:.82rem}
+.add-opening,.remove-opening{gap:6px;min-height:38px;font-size:.9rem;font-weight:700}
+.add-opening{color:var(--accent);margin-top:6px}
+.remove-opening{justify-self:end;color:#94314a}
+.add-opening:hover,.remove-opening:hover{text-decoration:underline}
+@media(max-width:1150px){
+ .nav-actions{gap:12px}
+ .navinner nav{gap:19px}
+ .nav-offer{padding-inline:14px;gap:6px}
+}
+@media(max-width:1000px) and (min-width:901px){.nav-offer{display:none}}
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(min(3,var(--count)),minmax(0,1fr))}
+ .products .chosen:after{bottom:-10px}
+ .detail .cover{aspect-ratio:1.65}
+ .detail{gap:22px}
+}
+@media(max-width:600px){
+ .hero .go{display:none}
+ .nav-actions{gap:8px}
+ .nav-offer{min-height:39px;font-size:.85rem;padding:9px 12px}
+ .nav-offer svg{display:none}
+ .nav-actions .phone{font-size:0;gap:0;width:39px;background:var(--soft);border-radius:50%}
+ .nav-actions .phone svg{width:18px}
+ .product-head{gap:5px}
+ .product-head .eyebrow{letter-spacing:.07em;font-size:.72rem}
+ .product-head .eyebrow:before{display:none}
+ .cycle{gap:7px}
+ .grid-pics button strong{font-size:.8rem;padding:48px 10px 10px}
+ .grid-pics span{top:8px;bottom:auto}
+ .measurements{padding:12px}
+ .measurements fieldset{gap:8px}
+ .measurements label{font-size:.76rem}
+ .request input,.request select,.request textarea{font-size:16px}
+}
+@media(max-width:380px){.measurements fieldset{grid-template-columns:1fr 1fr}.measurements label:last-of-type{grid-column:1/-1}}
