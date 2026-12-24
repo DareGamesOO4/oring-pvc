@@ -37,6 +37,7 @@ for (const file of ["base.css", "sw.js", "admin.webmanifest"]) add(file, "");
 for (const file of [
   "oring.svg",
   "oring.webp",
+  "oring-share.png",
   "favicon.svg",
   ...["foto", "font", "partneri", "profili"].flatMap((d) =>
     readdirSync("../public/" + d)

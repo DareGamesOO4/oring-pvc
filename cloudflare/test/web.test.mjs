@@ -60,6 +60,12 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     (x) => x[1],
   );
   assert.equal(routes.length, 75);
+  const card = await req("/oring-share.png");
+  assert.equal(card.status, 200);
+  assert.equal(card.headers.get("Content-Type"), "image/png");
+  const png = Buffer.from(await card.arrayBuffer());
+  assert.deepEqual(png, readFileSync("../public/oring-share.png"));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   const logo = await req(defaults.logo);
   assert.match(logo.headers.get("Content-Type"), /^image\/svg\+xml/);
   assert.equal(await logo.text(), readFileSync("../public/oring.svg", "utf8"));
@@ -114,6 +120,17 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     const html = await r.text();
     assert.match(html, /<header>.*?<img[^>]*src="\/oring\.svg"/s, path);
     const [, lang, slug = ""] = path.split("/");
+    const product = products.find((item) => item.id === slug);
+    const image = host + (product?.image || "/oring-share.png");
+    assert.ok(html.includes(`property="og:image" content="${image}"`), path);
+    assert.ok(html.includes(`name="twitter:image" content="${image}"`), path);
+    if (!slug) {
+      assert.ok(
+        html.includes(`rel="preload" as="image" href="${defaults.hero}"`),
+      );
+      assert.ok(html.includes('property="og:image:width" content="1200"'));
+      assert.ok(html.includes('property="og:image:height" content="630"'));
+    }
     for (const id of ["sigurnosna", "fasade"]) {
       if (slug === id || !slug || slug === "ponuda") {
         const { image } = products.find((item) => item.id === id);

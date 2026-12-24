@@ -135,6 +135,29 @@ async function handle(req, env, ctx) {
   const desc = esc(
     tr(current?.body || c.copy.story || ui.story, lang).slice(0, 190),
   );
+  const pageUrl = origin + route(lang, slug);
+  const photo = current?.image || current?.images?.[0];
+  const shareImage = esc(origin + (photo || "/oring-share.png"));
+  const imageAlt = photo ? esc(tr(current.title, lang)) : "ORING";
+  const social = [
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="ORING">',
+    `<meta property="og:url" content="${pageUrl}">`,
+    `<meta property="og:title" content="${name}">`,
+    `<meta property="og:description" content="${desc}">`,
+    `<meta property="og:image" content="${shareImage}">`,
+    `<meta property="og:image:alt" content="${imageAlt}">`,
+    ...(photo
+      ? []
+      : [
+          '<meta property="og:image:type" content="image/png">',
+          '<meta property="og:image:width" content="1200">',
+          '<meta property="og:image:height" content="630">',
+        ]),
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:image" content="${shareImage}">`,
+    `<meta name="twitter:image:alt" content="${imageAlt}">`,
+  ].join("");
   const alt = keys
     .concat("x-default")
     .map(
@@ -168,18 +191,14 @@ async function handle(req, env, ctx) {
       name +
       '</title><meta name="description" content="' +
       desc +
-      '"><meta property="og:title" content="' +
-      name +
-      '"><meta property="og:image" content="' +
-      origin +
-      (current?.image || current?.images?.[0] || c.hero) +
-      '"><link rel="canonical" href="' +
-      origin +
-      route(lang, slug) +
+      '">' +
+      social +
+      '<link rel="canonical" href="' +
+      pageUrl +
       '">' +
       alt +
       '<link rel="preload" as="image" href="' +
-      (current?.image || current?.images?.[0] || c.hero) +
+      (photo || c.hero) +
       '"><script type="application/ld+json">' +
       json(business) +
       '</script></head><body id="top"><div id="root">' +
