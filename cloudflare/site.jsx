@@ -4,11 +4,39 @@ import {
   keys,
   tr,
   ui,
-  groups,
   swatches,
   catalog,
   palette,
 } from "./texts.js";
+import { WindowStudy } from "./window";
+const partners = [
+  ["Deceuninck – Inoutic", "deceuninck.svg", "https://www.deceuninck.hr/"],
+  ["Aluris", "aluris.png", "https://aluris.rs/"],
+  ["Alumil", "alumil.webp", "https://www.alumil.com/serbia"],
+  ["MACO", "maco.svg", "https://www.maco.eu/en-GB"],
+  ["Vorne", "vorne.svg", "https://www.vorne.com.tr/en"],
+];
+function Partners({ t }) {
+  return (
+    <section class="partners wrap" aria-label={t("partners")}>
+      <h2>{t("partners")}</h2>
+      <div>
+        {partners.map(([name, file, href], i) => (
+          <a
+            key={file}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+          >
+            <img src={"/partneri/" + file} alt={name} loading="lazy" />
+            {!i && <span>Inoutic</span>}
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
 export const arrow = (
   <svg
     aria-hidden="true"
@@ -33,7 +61,6 @@ export function Site({ c, lang, slug, sitekey, preview }) {
     [suggest, offer] = state(""),
     [chosen, pick] = state({}),
     [rows, edit] = state([]),
-    [audience, setAudience] = state(""),
     [detail, choose] = state(false);
   const t = dict(c, l),
     name = (x) => tr(x, l),
@@ -156,25 +183,8 @@ export function Site({ c, lang, slug, sitekey, preview }) {
       {arrow}
     </button>
   );
-  const group = (g) => {
-    const entries = items.filter((v) => v.group === g);
-    if (!entries.length) return null;
-    return (
-      <A
-        key={g}
-        to={entries.length === 1 ? entries[0].id : "ponuda-" + g}
-        class="group"
-      >
-        <img src={entries[0].image} loading="lazy" alt="" />
-        <span>
-          {name(groups[g])}
-          {arrow}
-        </span>
-      </A>
-    );
-  };
   const Heading = page ? "h1" : "h2";
-  const selection = Number(page.replace("ponuda-", ""));
+
   const bio = (
     <div class="wrap story">
       <div>
@@ -308,42 +318,45 @@ export function Site({ c, lang, slug, sitekey, preview }) {
               <div class="eyebrow">Niš · {t("since")}</div>
               <h1>{t("hero")}</h1>
               <div class="choices">
-                {["home", "biz"].map((x) => (
-                  <a href={"#ponuda"} onClick={() => setAudience(x)}>
-                    {t(x)} {arrow}
-                  </a>
-                ))}
+                <a href="#ponuda">
+                  {t("browse")}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M12 3v17m-7-7 7 7 7-7" />
+                  </svg>
+                </a>
               </div>
             </div>
           </section>
         )}
+        {!page && items.some((item) => item.id === "pvc") && (
+          <WindowStudy t={t} motion={c.motion} />
+        )}
         {(!page || page === "ponuda") && (
           <section class="wrap pad" id="ponuda">
-            <Heading class="sectionTitle">{t(audience || "catalog")}</Heading>
-            {audience && <p class="intro">{t(audience + "Intro")}</p>}
-            <div class="groups">
-              {(audience === "biz" ? [3, 0, 2, 1] : [0, 1, 2, 3]).map(group)}
+            <Heading class="sectionTitle">{t("catalog")}</Heading>
+            <div class="groups catalog">
+              {items.map((x, i) => (
+                <A key={x.id} class="group" to={x.id}>
+                  <img
+                    src={x.image}
+                    alt=""
+                    loading={page && i < 5 ? "eager" : "lazy"}
+                  />
+                  <span>
+                    {name(x.title)}
+                    {arrow}
+                  </span>
+                </A>
+              ))}
             </div>
             {quoteButton}
-          </section>
-        )}
-        {page.startsWith("ponuda-") && (
-          <section class="wrap pad">
-            <A to="ponuda">← {t("offer")}</A>
-            <h1 class="sectionTitle">{name(groups[selection])}</h1>
-            <div class="groups">
-              {items
-                .filter((v) => v.group === selection)
-                .map((x) => (
-                  <A class="group" to={x.id}>
-                    <img src={x.image} alt="" />
-                    <span>
-                      {name(x.title)}
-                      {arrow}
-                    </span>
-                  </A>
-                ))}
-            </div>
           </section>
         )}
         {p && (
@@ -371,7 +384,7 @@ export function Site({ c, lang, slug, sitekey, preview }) {
               {[
                 ["measure", "guide"],
                 ["when", "time"],
-                ["glass", "glassHelp"],
+                ...(!p || p.fields.glass ? [["glass", "glassHelp"]] : []),
               ].map(([k, v]) => (
                 <details>
                   <summary>{t(k)}</summary>
@@ -396,29 +409,29 @@ export function Site({ c, lang, slug, sitekey, preview }) {
               detail,
               choose,
               c,
-              audience,
-              setAudience,
             }}
           />
         )}
       </main>
+      <Partners t={t} />
       <footer id="kontakt">
-        <div class="wrap pad">
+        <div class="wrap pad contactGrid">
           <div>
             <h2>{t("contact")}</h2>
             {page !== "upit" && (
-              <A to="upit" class="dial">
-                {t("quote")} →
+              <A to="upit" class="footQuote">
+                {t("quote")} {arrow}
               </A>
             )}
           </div>
           <div>
             <h3>{t("showroom")}</h3>
-            {c.address}
-            <br />
-            {t("days")} {c.hours}
-            <br />
-            {t("sun")}
+            <address>{c.address}</address>
+            <p class="hours">
+              {t("days")} {c.hours}
+              <br />
+              {t("sun")}
+            </p>
             {c.hoursNote && <p>{name(c.hoursNote)}</p>}
             <a
               href={
@@ -436,28 +449,31 @@ export function Site({ c, lang, slug, sitekey, preview }) {
               {mapOpen ? t("close") : t("showMap")}
             </button>
           </div>
-          <div>
+          <div class="reach">
             <h3>{t("phone")}</h3>
             {[c.phone, c.second].filter(Boolean).map((n) => (
-              <a href={"tel:" + tel(n)}>{n}</a>
+              <div class="number" key={n}>
+                <a href={"tel:" + tel(n)}>{n}</a>
+                <a
+                  href={"https://wa.me/" + tel(n).slice(1)}
+                  aria-label={"WhatsApp " + n}
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href={"viber://chat?number=" + encodeURIComponent(tel(n))}
+                  aria-label={"Viber " + n}
+                >
+                  Viber
+                </a>
+              </div>
             ))}
-            <a href={"mailto:" + c.email}>{c.email}</a>
-            <details>
-              <summary>{t("msg")} · Instagram</summary>
-              {[c.phone, c.second].filter(Boolean).map((n) => (
-                <>
-                  <a href={"https://wa.me/" + tel(n).slice(1)}>
-                    WhatsApp · {n}
-                  </a>
-                  <a href={"viber://chat?number=" + encodeURIComponent(tel(n))}>
-                    Viber · {n}
-                  </a>
-                </>
-              ))}
-              <a href={"https://www.instagram.com/" + c.ig + "/"}>
-                Instagram · @{c.ig}
-              </a>
-            </details>
+            <a class="email" href={"mailto:" + c.email}>
+              {c.email}
+            </a>
+            <a class="insta" href={"https://www.instagram.com/" + c.ig + "/"}>
+              Instagram · @{c.ig} ↗
+            </a>
           </div>
         </div>
         {mapOpen && (
@@ -501,16 +517,14 @@ export function title(c, l, slug) {
   return (
     (p
       ? tr(p.title, l)
-      : slug.startsWith("ponuda-")
-        ? tr(groups[+slug.slice(-1)], l)
-        : t(
-            {
-              ponuda: "catalog",
-              "o-nama": "about",
-              upit: "quote",
-              radovi: "work",
-            }[slug] || "hero",
-          ).replace("\n", " ")) + " | ORING Niš"
+      : t(
+          {
+            ponuda: "catalog",
+            "o-nama": "about",
+            upit: "quote",
+            radovi: "work",
+          }[slug] || "hero",
+        ).replace("\n", " ")) + " | ORING Niš"
   );
 }
 function Options({ p, t, name, value, update, form = false }) {
@@ -549,6 +563,9 @@ function Options({ p, t, name, value, update, form = false }) {
               )}
             </div>
           )}
+          {p.id === "alu" && k === "finish" && (
+            <small class="ral">{t("ral")}</small>
+          )}
         </label>
       ))}
       {form && (
@@ -575,11 +592,11 @@ const colors = [
 function Product({ p, related, t, name, A, quoteButton, value, update }) {
   return (
     <section class="wrap pad">
-      <A to={"ponuda-" + p.group}>← {name(groups[p.group])}</A>
+      <A to="ponuda">← {t("catalog")}</A>
       <div class="product">
         <div>
-          <img class="cover" src={p.image} alt={name(p.title)} />
-          <Demo {...{ p, t, name, value }} />
+          <img class={"cover pic-" + p.id} src={p.image} alt={name(p.title)} />
+          <Demo {...{ p, t, value, update }} />
         </div>
         <article>
           <h1 class="sectionTitle">{name(p.title)}</h1>
@@ -620,9 +637,18 @@ function Product({ p, related, t, name, A, quoteButton, value, update }) {
           )}
           {p.fields.hardware && (
             <details>
-              <summary>{t("hardware")}</summary>
+              <summary>
+                {t("hardware")} · {p.fields.hardware.join(", ")}
+              </summary>
               <p>
-                <b>{p.fields.hardware.join(" · ")}</b>
+                <b>MACO</b>
+                <br />
+                {t("maco")}
+              </p>
+              <p>
+                <b>Vorne</b>
+                <br />
+                {t("vorne")}
               </p>
               <p>{t("hinges")}</p>
             </details>
@@ -646,7 +672,7 @@ function Product({ p, related, t, name, A, quoteButton, value, update }) {
             </details>
           )}
           <Options {...{ p, t, name, value, update }} />
-          <p class="sub">{t("hint")}</p>
+          {p.id !== "fasade" && <p class="sub">{t("hint")}</p>}
           {quoteButton}
           {["pvc", "alu"].includes(p.id) && (
             <div class="related">
@@ -662,17 +688,15 @@ function Product({ p, related, t, name, A, quoteButton, value, update }) {
     </section>
   );
 }
-function Demo({ p, t, name, value }) {
+function Demo({ p, t, value, update }) {
   const [step, move] = state("close"),
     id = p.id,
     kind = {
       klizni: +value.how ? "lift" : "slide",
       garaza: +value.option ? "sectional" : "roller",
       roletne: "roller",
-      komarnici: ["fixed", "roller", "pleat", "split", "roller"][
-        value.option || 0
-      ],
-      sigurnosna: +value.how ? "right" : "door",
+      komarnici: ["fixed", "roller", "pleat"][value.option || 0],
+      sigurnosna: "door",
       ulazna: "door",
       sobna: "door",
       pvc: "window",
@@ -684,14 +708,41 @@ function Demo({ p, t, name, value }) {
     colors[swatches.indexOf(p.fields.finish?.[value.finish])] || "#e1e4e5";
   return (
     <div class="demo">
+      {id === "klizni" && (
+        <div class="choiceset slideType">
+          {["PSK", "HST"].map((code, i) => (
+            <button
+              type="button"
+              key={code}
+              aria-pressed={kind === (i ? "lift" : "slide")}
+              onClick={() => {
+                move("close");
+                update({ ...value, how: String(i) });
+              }}
+            >
+              {code}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         key={kind}
         class={"scene " + kind + " " + step + " " + id}
+        aria-hidden="true"
         style={{ "--frame": col }}
       >
         <div class="sky" />
         <div class="track">
-          <span />
+          <span>
+            {kind === "door" && (
+              <>
+                <i class={"infill " + (+value.panel ? "inox" : "")} />
+                <i class="pull" />
+                <i class="cylinder" />
+              </>
+            )}
+            {id === "klizni" && <i class="lever" />}
+          </span>
           <span />
         </div>
       </div>
@@ -823,8 +874,6 @@ function Quote({
   detail,
   choose,
   sitekey,
-  audience,
-  setAudience,
 }) {
   const [busy, set] = state(false),
     [receipt, done] = state(""),
@@ -885,7 +934,7 @@ function Quote({
     if (!nonce.current) nonce.current = crypto.randomUUID();
     data.set("nonce", nonce.current);
     data.set("locale", l);
-    data.set("type", audience || "home");
+
     data.set("token", token);
     data.set("rows", JSON.stringify(detail ? rows : []));
     set(true);
@@ -1019,17 +1068,6 @@ function Quote({
             </div>
           )}
           <div class="options">
-            <label class="wide">
-              {t("client")}
-              <select
-                value={audience || "home"}
-                onChange={(e) => setAudience(e.target.value)}
-              >
-                {["home", "biz"].map((k) => (
-                  <option value={k}>{t(k)}</option>
-                ))}
-              </select>
-            </label>
             <label>
               {t("name")} *
               <input required name="name" maxLength={80} autoComplete="name" />

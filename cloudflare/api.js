@@ -375,7 +375,7 @@ async function inquiry(req, env, ctx) {
   );
   const existing = () =>
     run(db, "SELECT id,created FROM leads WHERE nonce=?", nonce).first();
-  check(["home", "biz"].includes(d.type));
+  check(["", "home", "biz"].includes(d.type));
   const prev = await existing();
   if (prev) return result({ number: number(prev.id, prev.created) });
   if (env.TURN_SECRET) {
@@ -636,14 +636,12 @@ export async function api(req, env, ctx) {
           .prepare("SELECT COUNT(*) AS count FROM leads WHERE state='Nov'")
           .first()
       ).count;
-      profile.leads = batch
-        .slice(0, 50)
-        .map((r) => ({
-          ...JSON.parse(r.data),
-          ...r,
-          data: undefined,
-          number: number(r.id, r.created),
-        }));
+      profile.leads = batch.slice(0, 50).map((r) => ({
+        ...JSON.parse(r.data),
+        ...r,
+        data: undefined,
+        number: number(r.id, r.created),
+      }));
     }
     return result(profile);
   }

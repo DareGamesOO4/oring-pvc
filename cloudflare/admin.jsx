@@ -1,16 +1,7 @@
 import { render } from "preact";
 import { useState as state, useEffect as effect } from "preact/hooks";
 import { Site } from "./site";
-import {
-  keys,
-  ui,
-  palette,
-  products,
-  states,
-  groups,
-  tr,
-  catalog,
-} from "./texts";
+import { keys, ui, palette, products, states, tr, catalog } from "./texts";
 const request = async (route, data) => {
   const r = await fetch(
     "/api/" + route,
@@ -203,11 +194,13 @@ function Leads({ data, run, refresh, more }) {
                 {new Date(r.created).toLocaleString("sr-Latn", {
                   timeZone: "Europe/Belgrade",
                 })}{" "}
-                · {r.locale.toUpperCase()} ·{" "}
-                {r.type === "biz" ? "Investitor" : "Privatni kupac"}
+                · {r.locale.toUpperCase()}{" "}
+                {r.type &&
+                  (r.type === "biz" ? "· Investitor" : "· Privatni kupac")}
               </p>
               <h3>
-                {r.name} · {r.area}
+                {r.name}
+                {r.area && " · " + r.area}
               </h3>
               <p>
                 <a href={"tel:" + r.phone}>{r.phone}</a>{" "}
@@ -408,16 +401,6 @@ function Panel() {
         ),
       })
     : [];
-  const groupSelect = (v, change) => (
-    <label>
-      Grupa
-      <select value={v} onChange={(e) => change(+e.target.value)}>
-        {groups.map((g, i) => (
-          <option value={i}>{tr(g, "sr")}</option>
-        ))}
-      </select>
-    </label>
-  );
   return (
     <main class="panel">
       <div class="bar">
@@ -565,7 +548,7 @@ function Panel() {
                 value={Number(c.serif)}
                 onChange={(e) => patch({ serif: !!+e.target.value })}
               >
-                <option value="0">Manrope</option>
+                <option value="0">DM Sans</option>
                 <option value="1">Georgia</option>
               </select>
             </label>
@@ -626,7 +609,7 @@ function Panel() {
                   />{" "}
                   Vidljivo
                 </label>
-                {groupSelect(p.group, (group) => change({ group }))}
+
                 {tx("Naziv", p.title, (title) => change({ title }))}
                 {tx("Opis i karakteristike", p.body, (body) =>
                   change({ body }),

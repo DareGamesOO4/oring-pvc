@@ -18,6 +18,7 @@ async function instance(t, local = true) {
     } else if (body && typeof body !== "string") body = JSON.stringify(body);
     const response = await mf.dispatchFetch(host + path, {
       method: body ? "POST" : "GET",
+      redirect: "manual",
       headers,
       body,
     });
@@ -40,7 +41,6 @@ function form(rows = [], nonce = randomUUID()) {
   for (let [k, v] of Object.entries({
     name: "Test",
     phone: "+381600000000",
-    type: "biz",
     locale: "de",
     consent: "on",
     nonce,
@@ -59,7 +59,44 @@ test("all languages, catalog, route links, metadata and asset responses", async 
   const routes = [...xml.matchAll(/<loc>http:\/\/localhost(.*?)<\/loc>/g)].map(
     (x) => x[1],
   );
-  assert.equal(routes.length, 90);
+  assert.equal(routes.length, 70);
+  assert.deepEqual(
+    products.map((p) => p.id),
+    [
+      "pvc",
+      "alu",
+      "ulazna",
+      "klizni",
+      "roletne",
+      "komarnici",
+      "garaza",
+      "sigurnosna",
+      "sobna",
+      "fasade",
+    ],
+  );
+  const fields = Object.fromEntries(products.map((p) => [p.id, p.fields]));
+  assert.deepEqual(fields.garaza.finish, fields.alu.finish);
+  assert.deepEqual(fields.roletne.finish, fields.alu.finish);
+  assert.deepEqual(Object.keys(fields.sigurnosna), ["size"]);
+  assert.deepEqual(Object.keys(fields.garaza), ["option", "finish"]);
+  assert.equal(fields.roletne.drive.length, 2);
+  assert.equal(fields.roletne.option.length, 2);
+  assert.equal(fields.komarnici.option.length, 3);
+  for (const lang of keys) {
+    const home = await (await req("/" + lang)).text();
+    const hero = home.indexOf('class="hero"'),
+      study = home.indexOf('class="study"'),
+      catalog = home.indexOf('id="ponuda"');
+    assert.ok(hero >= 0 && hero < study && study < catalog);
+    assert.equal((home.match(/class="group"/g) || []).length, 10);
+    assert.doesNotMatch(home, /ponuda-[0-3]/);
+  }
+  for (let n = 0; n < 4; n++) {
+    const redirect = await req("/sr/ponuda-" + n);
+    assert.equal(redirect.status, 301);
+    assert.equal(redirect.headers.get("Location"), host + "/sr/ponuda");
+  }
   for (let path of routes) {
     const r = await req(path);
     assert.equal(r.status, 200, path);
@@ -100,7 +137,7 @@ test("quick and detailed requests, duplicate retry, attachments and roles", asyn
       profile: "1",
       hardware: "0",
     },
-    { id: "sigurnosna", size: "0", how: "1" },
+    { id: "sigurnosna", size: "0" },
   ]);
   const pdf = Buffer.concat([
     Buffer.from("%PDF-1.4\n"),
@@ -123,7 +160,7 @@ test("quick and detailed requests, duplicate retry, attachments and roles", asyn
   assert.equal(a.c, undefined);
   const [r] = a.leads;
   assert.match(r.openings[0], /111.5 × 152 cm.*6 komora.*MACO/);
-  assert.match(r.openings[1], /90 × 202 cm.*Desno/);
+  assert.match(r.openings[1], /90 × 202 cm/);
   const resource = "/api/private/" + r.files[0];
   assert.equal((await req(resource)).status, 401);
   assert.equal((await req(resource, undefined, editor)).status, 403);

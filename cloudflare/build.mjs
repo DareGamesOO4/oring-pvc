@@ -23,6 +23,7 @@ const mime = {
   js: "text/javascript",
   css: "text/css",
   svg: "image/svg+xml",
+  png: "image/png",
   woff: "font/woff",
   webmanifest: "application/manifest+json",
 };
@@ -36,9 +37,9 @@ for (const file of ["base.css", "sw.js", "admin.webmanifest"]) add(file, "");
 for (const file of [
   "oring.webp",
   "favicon.svg",
-  ...["foto", "font"].flatMap((d) =>
+  ...["foto", "font", "partneri"].flatMap((d) =>
     readdirSync("../public/" + d)
-      .filter((x) => /\.(webp|woff)$/.test(x))
+      .filter((x) => /\.(webp|woff|png|svg)$/.test(x))
       .map((x) => d + "/" + x),
   ),
 ])

@@ -15,20 +15,14 @@ export const ui = {
   contact: "Kontakt|Contact|Kontakt|Kontakt|Contatti",
   hero: "PVC i ALU\nstolarija po meri|Bespoke windows & doors\nin PVC and aluminium|PVC i ALU\nstolarija po mjeri|Fenster und Türen\nnach Maß|Serramenti in PVC e\nalluminio su misura",
   since: "Od 2001. godine|Since 2001|Od 2001. godine|Seit 2001|Dal 2001",
-  home: "Za vaš dom|For your home|Za vaš dom|Für Ihr Zuhause|Per la tua casa",
-  biz: "Za investitore|For developers|Za investitore|Für Bauträger|Per investitori",
   catalog:
     "Naša ponuda|Our range|Naša ponuda|Unser Sortiment|La nostra offerta",
-  homeIntro:
-    "Izaberite šta menjate ili ugrađujete. Uz ponudu možemo uključiti demontažu i odvoz stare stolarije.|Choose what you need. We can include removal and disposal of existing windows and doors in your quote.|Odaberite što mijenjate ili ugrađujete. U ponudu možemo uključiti demontažu i odvoz stare stolarije.|Was möchten Sie einbauen lassen? Auf Wunsch bieten wir auch Ausbau und Entsorgung an.|Scegli cosa installare. Possiamo includere nel preventivo anche lo smontaggio e lo smaltimento dei vecchi serramenti.",
-  bizIntro:
-    "Za stambene i poslovne objekte pripremamo ponudu prema vašoj specifikaciji. Priložite projekat u PDF formatu.|For residential and commercial projects, we quote to your specifications. Attach your plans as a PDF.|Za stambene i poslovne objekte pripremamo ponudu prema vašoj specifikaciji. Priložite projekt u PDF formatu.|Für Wohn- und Gewerbebauten erstellen wir Angebote nach Ihren Vorgaben. Hängen Sie Ihre Pläne als PDF an.|Per edifici residenziali e commerciali prepariamo preventivi in base al capitolato. Allega il progetto in PDF.",
   company:
     "Porodična firma iz Niša|A family business in Niš|Obiteljska tvrtka iz Niša|Familienbetrieb aus Niš|Un’azienda familiare di Niš",
   story:
-    "Od 2001. godine proizvodimo i ugrađujemo stolariju. Prozore i vrata izrađujemo u svom pogonu u Nišu. Naša ekipa ih ugrađuje širom Srbije i u više evropskih zemalja.|We’ve been making and installing windows and doors since 2001. We manufacture in our own workshop in Niš and our team installs across Serbia and in several European countries.|Od 2001. godine proizvodimo i ugrađujemo stolariju. Prozore i vrata izrađujemo u vlastitom pogonu u Nišu. Naš tim ih ugrađuje diljem Srbije i u više europskih zemalja.|Seit 2001 fertigen und montieren wir Fenster und Türen. Wir produzieren in unserem eigenen Betrieb in Niš. Unser Montageteam ist in ganz Serbien und in mehreren europäischen Ländern tätig.|Dal 2001 produciamo e installiamo serramenti. Realizziamo porte e finestre nel nostro stabilimento di Niš. La nostra squadra effettua installazioni in tutta la Serbia e in diversi Paesi europei.",
+    "Od 2001. godine u porodičnoj radionici u Nišu izrađujemo prozore i vrata po meri. Danas iza nas stoje brojni projekti širom Srbije i u više evropskih zemalja, od zamene jednog prozora u stanu do opremanja čitavih stambenih i poslovnih objekata.|We have made bespoke windows and doors in our family workshop in Niš since 2001. Our work spans Serbia and several European countries, from replacing a single window in a flat to fitting out entire residential and commercial buildings.|Od 2001. godine u obiteljskoj radionici u Nišu izrađujemo prozore i vrata po mjeri. Iza nas su brojni projekti diljem Srbije i u više europskih zemalja, od zamjene jednog prozora u stanu do opremanja cijelih stambenih i poslovnih zgrada.|Seit 2001 fertigen wir in unserem Familienbetrieb in Niš Fenster und Türen nach Maß. In Serbien und weiteren europäischen Ländern haben wir zahlreiche Projekte realisiert, vom Austausch eines einzelnen Fensters bis zur Ausstattung ganzer Wohn- und Geschäftsgebäude.|Dal 2001 realizziamo finestre e porte su misura nel nostro laboratorio di famiglia a Niš. In Serbia e in altri Paesi europei abbiamo seguito tanti progetti, dalla sostituzione di una singola finestra alla posa dei serramenti di interi edifici residenziali e commerciali.",
   service:
-    "U salonu možete uporediti profile i boje. Po dogovoru demontiramo i odvozimo staru stolariju. Servisiramo isključivo stolariju naše proizvodnje.|Compare profiles and finishes in our showroom. Removal and disposal are available on request. We only service windows and doors we manufacture.|U salonu možete usporediti profile i boje. Po dogovoru demontiramo i odvozimo staru stolariju. Servisiramo samo stolariju vlastite proizvodnje.|Vergleichen Sie Profile und Farben in unserer Ausstellung. Ausbau und Entsorgung übernehmen wir nach Absprache. Wir warten ausschließlich unsere eigenen Produkte.|Puoi confrontare profili e colori nello showroom. Su richiesta smontiamo e smaltiamo i vecchi serramenti. Forniamo assistenza solo per i nostri prodotti.",
+    "Dugogodišnje iskustvo najviše nam znači pri izboru detalja koji će se osećati svakog dana. U salonu zajedno biramo profil, staklo i način otvaranja prema položaju prostorije, veličini otvora i vašim navikama.\n\nStolariju izrađujemo u sopstvenom pogonu, a ugrađuje je naša ekipa. Pri zameni u ponudu po dogovoru uključujemo demontažu i odvoz stare stolarije. Našim kupcima pružamo servis isključivo za stolariju iz naše proizvodnje.|Years of experience help us focus on the details you notice every day. At our showroom we choose the profile, glass and opening mechanism with you, taking account of the room’s orientation, the opening size and your routine.\n\nWe make every unit in our own facility and our team installs it. We can include removal and disposal of old joinery in your quote. We service only windows and doors we manufacture.|Dugogodišnje iskustvo pomaže nam u odabiru detalja koje ćete primijetiti svakog dana. U salonu zajedno biramo profil, staklo i način otvaranja prema položaju prostorije, veličini otvora i vašim navikama.\n\nStolariju izrađujemo u vlastitom pogonu i ugrađujemo s vlastitom ekipom. Po dogovoru u ponudu uključujemo demontažu i odvoz stare stolarije. Servisiramo isključivo stolariju koju smo proizveli.|Mit unserer langjährigen Erfahrung beraten wir Sie zu den Details, die im Alltag zählen. In unserer Ausstellung wählen wir gemeinsam Profil, Glas und Öffnungsart passend zur Ausrichtung des Raumes, zur Größe der Öffnung und zu Ihren Gewohnheiten.\n\nWir fertigen im eigenen Werk und montieren mit unserem eigenen Team. Auf Wunsch nehmen wir Ausbau und Entsorgung in das Angebot auf. Unser Service gilt ausschließlich für Produkte aus eigener Fertigung.|La nostra esperienza ci aiuta a curare i dettagli che contano ogni giorno. In showroom scegliamo insieme profilo, vetro e apertura in base all’esposizione della stanza, alle dimensioni del vano e alle vostre abitudini.\n\nProduciamo nel nostro stabilimento e posiamo con una squadra interna. Su richiesta il preventivo include smontaggio e smaltimento dei vecchi infissi. L’assistenza è riservata ai serramenti di nostra produzione.",
   quote:
     "Zatražite ponudu|Request a quote|Zatražite ponudu|Angebot anfragen|Richiedi un preventivo",
   close: "Zatvori|Close|Zatvori|Schließen|Chiudi",
@@ -74,15 +68,12 @@ export const ui = {
     "Prikaži Google mapu|Show Google map|Prikaži Google kartu|Google-Karte anzeigen|Mostra mappa Google",
   verify:
     "Provera u toku. Ako se ne završi, pozovite nas ili nam pišite na|Verifying. If verification stalls, call or email us at|Provjera traje. Ako se ne dovrši, nazovite ili pišite na|Prüfung läuft. Bei Problemen rufen Sie uns an oder schreiben Sie an|Verifica in corso. Se non termina, chiama o scrivi a",
-  client: "Upit šaljem za|Request for|Upit šaljem za|Anfrage für|Richiesta per",
   depth:
     "Ugradna dubina|Installation depth|Ugradbena dubina|Bautiefe|Profondità di posa",
   breakLabel:
     "Termo-prekid|Thermal break|Toplinski prekid|Thermische Trennung|Taglio termico",
   breakText:
     "Izolacioni spoj razdvaja unutrašnji i spoljašnji deo aluminijumskog profila i usporava prenos toplote.|An insulating strip separates the inner and outer aluminium sections to reduce heat transfer.|Izolacijski spoj razdvaja unutarnji i vanjski dio aluminijskog profila i usporava prijenos topline.|Ein Isoliersteg trennt die innere und äußere Aluminiumschale und reduziert die Wärmeübertragung.|Una barriera isolante separa i due gusci di alluminio e limita il passaggio del calore.",
-  screens:
-    "Integrisani komarnik|Integrated insect screen|Ugrađeni komarnik|Integrierter Insektenschutz|Zanzariera integrata",
   notes: "Poruka|Message|Poruka|Nachricht|Messaggio",
   consent:
     "Saglasan sam da me ORING kontaktira povodom upita.|I agree to be contacted by ORING about this request.|Pristajem da me ORING kontaktira u vezi s upitom.|ORING darf mich zu dieser Anfrage kontaktieren.|Acconsento a essere contattato da ORING per questa richiesta.",
@@ -103,6 +94,48 @@ export const ui = {
   before: "Pre|Before|Prije|Vorher|Prima",
   after: "Posle|After|Poslije|Nachher|Dopo",
   none: "Nema radova za ovaj izbor.|No matching projects.|Nema odgovarajućih radova.|Keine passenden Projekte.|Nessun progetto corrispondente.",
+  material: "Materijal|Material|Materijal|Material|Materiale",
+  panel:
+    "Ukrasni panel|Decorative panel|Ukrasna ploča|Türfüllung|Pannello decorativo",
+  housing: "Kutija|Box|Kutija|Kasten|Cassonetto",
+  slats: "Lamelice|Slats|Lamele|Lamellen|Stecche",
+  rails: "Vođice|Guides|Vodilice|Führungsschienen|Guide",
+  drive: "Upravljanje|Operation|Upravljanje|Bedienung|Comando",
+  size: "Standardne dimenzije|Standard sizes|Standardne dimenzije|Standardmaße|Dimensioni standard",
+  brand: "Proizvođač|Manufacturer|Proizvođač|Hersteller|Produttore",
+  extra:
+    "Dodatne želje za ovaj otvor|Special requests for this opening|Dodatne želje za ovaj otvor|Weitere Wünsche für diese Öffnung|Altre richieste per questo vano",
+  glassHelp:
+    "Dva ili tri stakla razdvojena su međuprostorom. Niskoemisioni premaz smanjuje gubitak toplote, a argon poboljšava izolaciju. Staklo 4S dodatno ograničava zagrevanje od sunca.|Double or triple panes enclose insulating gaps. Low-E coatings reduce heat loss and argon improves insulation. 4S also limits solar heat gain.|Dva ili tri stakla odvojena su međuprostorom. Niskoemisijski premaz smanjuje gubitak topline, a argon poboljšava izolaciju. Staklo 4S smanjuje i zagrijavanje od sunca.|Zwei oder drei Scheiben umschließen isolierende Zwischenräume. Low-E reduziert Wärmeverluste, Argon verbessert die Dämmung. 4S begrenzt zusätzlich die Sonnenwärme.|Due o tre lastre racchiudono intercapedini isolanti. Il rivestimento basso emissivo limita le dispersioni e l’argon migliora l’isolamento. Il vetro 4S limita anche il calore solare.",
+  hinges:
+    "Ručice po izboru i mogućnost skrivenih šarki. Vrsta okova zavisi od sistema, dimenzija i težine krila.|Choose handles and request concealed hinges. Hardware depends on system, sash size and weight.|Ručke po izboru i mogućnost skrivenih šarki. Okov ovisi o sustavu, veličini i težini krila.|Griffe nach Wahl, verdeckte Bänder auf Wunsch. Die Beschläge richten sich nach System, Flügelgröße und Gewicht.|Maniglie a scelta e cerniere a scomparsa su richiesta. La ferramenta dipende dal sistema, dalle dimensioni e dal peso dell’anta.",
+  ral: "Po želji radimo i plastifikaciju u bojama iz RAL karte.|Powder coating in RAL colours is available on request.|Na zahtjev nudimo plastifikaciju u bojama iz RAL karte.|Pulverbeschichtung in RAL-Farben auf Wunsch.|Su richiesta offriamo la verniciatura a polvere nei colori della cartella RAL.",
+  maco: "Kod austrijskog okova MACO posebno cenimo preciznost pri okretanju ručice. U sistemima MACO MULTI šarke nose krilo, a mehanizam po obodu privlači ga uz ram na više mesta. Tako se krilo ravnomerno oslanja na dihtung gume. Za veća i teža krila biramo odgovarajuću nosivost šarki.|What we particularly like about Austrian MACO hardware is the precise feel of the handle. In MACO MULTI systems, the hinges support the sash while locking points around the perimeter draw it evenly against the seals. We match hinge capacity to the weight of larger sashes.|Kod austrijskog okova MACO posebno cijenimo preciznost pri okretanju ručke. U sustavima MACO MULTI šarke nose krilo, a mehanizam po obodu privlači ga uz okvir na više mjesta. Krilo tako ravnomjerno prianja uz brtve. Za teža krila biramo šarke odgovarajuće nosivosti.|An den österreichischen MACO-Beschlägen schätzen wir die präzise Griffbedienung. Bei MACO MULTI tragen die Bänder den Flügel. Mehrere Verriegelungspunkte ziehen ihn gleichmäßig an die Dichtungen. Die Tragfähigkeit der Bänder stimmen wir auf das Flügelgewicht ab.|Della ferramenta austriaca MACO apprezziamo la precisione della maniglia. Nei sistemi MACO MULTI le cerniere sostengono l’anta e i punti di chiusura perimetrali la fanno aderire uniformemente alle guarnizioni. Scegliamo le cerniere in base al peso dell’anta.",
+  vorne:
+    "Vorne nudi okove za PVC i aluminijumske prozore. Kod zaokretno-nagibnih krila jednom ručicom birate između provetravanja na kip i potpunog otvaranja. Zatvarače i prihvatnike usklađujemo sa izabranim profilom.|Vorne makes hardware for PVC and aluminium windows. On tilt-and-turn sashes, a single handle switches between tilting for ventilation and opening fully. We match the locking points and strikers to your profile.|Vorne nudi okove za PVC i aluminijske prozore. Kod zaokretno-otklopnih krila jednom ručkom birate između provjetravanja na otklop i potpunog otvaranja. Zatvarače i prihvatnike prilagođavamo profilu.|Vorne bietet Beschläge für Kunststoff- und Aluminiumfenster. Bei Dreh-Kipp-Flügeln wählen Sie mit einem Griff zwischen Kippen zum Lüften und vollständigem Öffnen. Verriegelungen und Schließbleche passen wir an das Profil an.|Vorne offre ferramenta per finestre in PVC e alluminio. Con una sola maniglia si passa dalla ribalta per arieggiare all’apertura completa. Abbiniamo punti di chiusura e incontri al profilo scelto.",
+  partners:
+    "Naši partneri|Our partners|Naši partneri|Unsere Partner|I nostri partner",
+  browse:
+    "Pogledajte ponudu|Browse products|Pogledajte ponudu|Produkte entdecken|Scopri i prodotti",
+  focus:
+    "Deceuninck prozor izbliza|A closer look at Deceuninck|Deceuninck prozor izbliza|Deceuninck im Detail|Deceuninck da vicino",
+  full: "Prozor|Window|Prozor|Fenster|Finestra",
+  blind: "Roletna|Shutter|Roleta|Rollladen|Avvolgibile",
+  cut: "Presek|Section|Presjek|Querschnitt|Sezione",
+  rotate:
+    "Okrenite prikaz|Rotate view|Okrenite prikaz|Ansicht drehen|Ruota la vista",
+  sample:
+    "Ilustrativni prikaz|Illustrative model|Ilustrativni prikaz|Schematische Darstellung|Modello illustrativo",
+  windowIntro:
+    "Šest komora u belgijskom Deceuninck profilu, tri dihtung gume i troslojno staklo zajedno čuvaju toplotu i ublažavaju buku sa ulice.|Six chambers in the Belgian Deceuninck profile, three rubber seals and triple glazing work together to retain heat and reduce street noise.|Šest komora u belgijskom profilu Deceuninck, tri brtve i troslojno staklo zajedno čuvaju toplinu i ublažavaju uličnu buku.|Sechs Kammern im belgischen Deceuninck-Profil, drei Dichtungen und Dreifachglas halten Wärme im Raum und dämpfen Straßenlärm.|Sei camere nel profilo belga Deceuninck, tre guarnizioni e triplo vetro trattengono il calore e attenuano i rumori della strada.",
+  fullInfo:
+    "MACO okov omogućava lako otvaranje i precizno zatvaranje krila. Roletna iznad prozora klizi kroz proširene bočne vođice.|MACO hardware supports the sash. The shutter box sits above the window with wide guides on both sides.|MACO okov nosi krilo. Iznad prozora je kutija rolete, a sa strane proširene vodilice.|MACO-Beschläge tragen den Flügel. Über dem Fenster sitzt der Rollladenkasten, seitlich die breiten Führungsschienen.|La ferramenta MACO sostiene l’anta. Il cassonetto è sopra la finestra, con guide laterali maggiorate.",
+  openInfo:
+    "Ručica pokreće MACO mehanizam po obodu krila. Kada zatvorite prozor, krilo ravnomerno naleže na dihtung gume.|The handle operates the MACO mechanism around the sash. When closed, the sash presses evenly against the seals.|Ručka pokreće MACO mehanizam po obodu krila. Pri zatvaranju krilo ravnomjerno prianja uz brtve.|Der Griff bewegt den umlaufenden MACO-Beschlag. Beim Schließen liegt der Flügel gleichmäßig an den Dichtungen an.|La maniglia aziona il meccanismo MACO lungo l’anta. Alla chiusura l’anta aderisce in modo uniforme alle guarnizioni.",
+  blindInfo:
+    "Proširene vođice pridržavaju lamelice i štite bočne ivice prozora. Spuštena roletna štiti prozor od sunca i vremenskih uticaja.|Wide side guides keep the slats aligned. The lowered shutter shields the window from sunlight and weather.|Proširene vodilice drže lamele u ravnini. Spuštena roleta štiti prozor od sunca i vremenskih utjecaja.|Breite Schienen führen die Lamellen. Der geschlossene Rollladen schützt das Fenster vor Sonne und Witterung.|Le guide allargate mantengono allineate le stecche. L’avvolgibile abbassato protegge dal sole e dalle intemperie.",
+  cutInfo:
+    "U središnjoj komori je čelično ojačanje. Debljinu čelika biramo prema dimenzijama i konstrukciji otvora.|The central chamber houses a steel reinforcement. Steel thickness depends on the size and construction of the opening.|U središnjoj komori je čelično ojačanje. Debljinu čelika biramo prema dimenzijama i konstrukciji otvora.|In der mittleren Kammer sitzt die Stahlverstärkung. Die Stahlstärke richtet sich nach den Maßen und der Konstruktion der Öffnung.|La camera centrale contiene un rinforzo in acciaio. Lo spessore dipende dalle dimensioni e dalla struttura del vano.",
 };
 export const swatches = [
   "Bela|White|Bijela|Weiß|Bianco",
@@ -112,206 +145,202 @@ export const swatches = [
   "Eloksirani aluminijum|Anodised aluminium|Eloksirani aluminij|Eloxiertes Aluminium|Alluminio anodizzato",
   "Braon|Brown|Smeđa|Braun|Marrone",
 ];
-const special =
-  "Posebna plastifikacija|Custom powder coating|Posebna plastifikacija|Pulverbeschichtung nach Wunsch|Verniciatura a polvere personalizzata";
-const coat = ["RAL", special],
-  frame = ["PVC", "ALU"],
-  glazing = {
-    layers: [
-      "Dvoslojno|Double|Dvoslojno|Zweifach|Doppio",
-      "Troslojno|Triple|Troslojno|Dreifach|Triplo",
-    ],
-    glass: [
-      "Obično|Standard|Obično|Standard|Standard",
-      "Niskoemisiono sa argonom|Low-E with argon|Niskoemisijsko s argonom|Low-E mit Argon|Basso emissivo con argon",
-      "4S · Četiri godišnja doba|4S · Four seasons|4S · Četiri godišnja doba|4S · Vier Jahreszeiten|4S · Quattro stagioni",
-    ],
-  };
-const fittings = ["MACO", "Vorne"],
-  drive = [
-    "Ručno|Manual|Ručno|Manuell|Manuale",
-    "Elektromotor sa prekidačem|Motor with wall switch|Motor s prekidačem|Motor mit Schalter|Motore con interruttore",
-    "Daljinski upravljač|Remote control|Daljinski upravljač|Fernbedienung|Telecomando",
-  ];
-Object.assign(ui, {
-  material: "Materijal|Material|Materijal|Material|Materiale",
-  panel:
-    "Ukrasni panel|Decorative panel|Ukrasna ploča|Türfüllung|Pannello decorativo",
-  housing: "Kutija|Box|Kutija|Kasten|Cassonetto",
-  slats: "Lamelice|Slats|Lamele|Lamellen|Stecche",
-  rails: "Vođice|Guides|Vodilice|Führungsschienen|Guide",
-  drive: "Upravljanje|Operation|Upravljanje|Bedienung|Comando",
-  size: "Dimenzije|Dimensions|Dimenzije|Maße|Dimensioni",
-  brand: "Proizvođač|Manufacturer|Proizvođač|Hersteller|Produttore",
-  extra:
-    "Ručice, šarke i drugi detalji|Handles, hinges and other details|Ručke, šarke i drugi detalji|Griffe, Bänder und weitere Wünsche|Maniglie, cerniere e altri dettagli",
-  glassHelp:
-    "Dva ili tri stakla razdvojena su međuprostorom. Niskoemisioni premaz smanjuje gubitak toplote, a argon poboljšava izolaciju. Staklo 4S dodatno ograničava zagrevanje od sunca.|Double or triple panes enclose insulating gaps. Low-E coatings reduce heat loss and argon improves insulation. 4S also limits solar heat gain.|Dva ili tri stakla odvojena su međuprostorom. Niskoemisijski premaz smanjuje gubitak topline, a argon poboljšava izolaciju. Staklo 4S smanjuje i zagrijavanje od sunca.|Zwei oder drei Scheiben umschließen isolierende Zwischenräume. Low-E reduziert Wärmeverluste, Argon verbessert die Dämmung. 4S begrenzt zusätzlich die Sonnenwärme.|Due o tre lastre racchiudono intercapedini isolanti. Il rivestimento basso emissivo limita le dispersioni e l’argon migliora l’isolamento. Il vetro 4S limita anche il calore solare.",
-  hinges:
-    "Ručice po izboru i mogućnost skrivenih šarki. Vrsta okova zavisi od sistema, dimenzija i težine krila.|Choose handles and request concealed hinges. Hardware depends on system, sash size and weight.|Ručke po izboru i mogućnost skrivenih šarki. Okov ovisi o sustavu, veličini i težini krila.|Griffe nach Wahl, verdeckte Bänder auf Wunsch. Die Beschläge richten sich nach System, Flügelgröße und Gewicht.|Maniglie a scelta e cerniere a scomparsa su richiesta. La ferramenta dipende dal sistema, dalle dimensioni e dal peso dell’anta.",
-});
-export const groups = [
-  "Prozori i vrata|Windows and doors|Prozori i vrata|Fenster und Türen|Finestre e porte",
-  "Roletne i komarnici|Shutters and screens|Rolete i komarnici|Rollläden und Insektenschutz|Avvolgibili e zanzariere",
-  "Garažna vrata|Garage doors|Garažna vrata|Garagentore|Porte da garage",
-  "Fasade i izlozi|Façades and shopfronts|Fasade i izlozi|Fassaden und Schaufenster|Facciate e vetrine",
-];
 export const products = [
-  [
-    "pvc",
-    0,
-    "PVC stolarija|PVC windows and doors|PVC stolarija|Kunststofffenster und -türen|Serramenti in PVC",
-    "Belgijski Deceuninck profili za prozore i balkonska vrata. Izaberite broj komora, a mi ćemo prema otvoru preporučiti odgovarajuću ugradnu dubinu.|Belgian Deceuninck profiles for windows and balcony doors. Select the chamber count and we’ll recommend the installation depth.|Belgijski Deceuninck profili za prozore i balkonska vrata. Odaberite broj komora, a mi ćemo preporučiti ugradbenu dubinu.|Belgische Deceuninck-Profile für Fenster und Balkontüren. Wählen Sie die Kammerzahl. Wir empfehlen die passende Bautiefe.|Profili belgi Deceuninck per finestre e portefinestre. Scegli il numero di camere e ti consiglieremo la profondità di posa.",
-    "pvc",
-    {
+  {
+    id: "pvc",
+    group: 0,
+    title:
+      "PVC stolarija|PVC windows and doors|PVC stolarija|Kunststofffenster und -türen|Serramenti in PVC",
+    body: "Belgijski Deceuninck ubrajamo u sam vrh ponude PVC profila. Kod njihovih prozora i balkonskih vrata posebno cenimo kako se elegantne linije profila uklapaju sa dobrom toplotnom i zvučnom izolacijom.\n\nU PVC profile ugrađujemo čelična ojačanja. Debljinu čelika određujemo prema dimenzijama i konstrukciji svakog otvora, kako bi ram i krilo imali potrebnu čvrstinu.|We rate Belgium’s Deceuninck among the finest PVC profile manufacturers. For windows and balcony doors, we value the way their elegant lines combine with effective thermal and acoustic insulation.\n\nWe reinforce our PVC profiles with steel. We select the steel thickness to suit the size and construction of each opening, giving both frame and sash the strength they need.|Belgijski Deceuninck ubrajamo u sam vrh ponude PVC profila. Kod prozora i balkonskih vrata posebno cijenimo sklad elegantnih linija te dobre toplinske i zvučne izolacije.\n\nU PVC profile ugrađujemo čelična ojačanja. Debljinu čelika određujemo prema dimenzijama i konstrukciji svakog otvora kako bi okvir i krilo imali potrebnu čvrstoću.|Für uns gehört das belgische Unternehmen Deceuninck zu den führenden Anbietern von Kunststoffprofilen. Bei Fenstern und Balkontüren schätzen wir die Verbindung eleganter Linien mit guter Wärme- und Schalldämmung.\n\nWir verstärken unsere Kunststoffprofile mit Stahl. Die Stahlstärke stimmen wir auf die Abmessungen und die Konstruktion jeder Öffnung ab. So erhalten Rahmen und Flügel die nötige Stabilität.|Consideriamo il marchio belga Deceuninck tra i migliori produttori di profili in PVC. Nelle finestre e portefinestre apprezziamo in particolare l’equilibrio tra linee eleganti e un buon isolamento termico e acustico.\n\nInseriamo rinforzi in acciaio nei profili in PVC. Scegliamo lo spessore dell’acciaio in base alle dimensioni e alla struttura di ogni vano per dare stabilità al telaio e all’anta.",
+    image: "/foto/pvc.webp",
+    fields: {
       profile: [
-        "5 komora · 2 zaptivke|5 chambers · 2 seals|5 komora · 2 brtve|5 Kammern · 2 Dichtungen|5 camere · 2 guarnizioni",
-        "6 komora · 3 zaptivke|6 chambers · 3 seals|6 komora · 3 brtve|6 Kammern · 3 Dichtungen|6 camere · 3 guarnizioni",
+        "5 komora · 2 dihtung gume|5 chambers · 2 seals|5 komora · 2 brtve|5 Kammern · 2 Dichtungen|5 camere · 2 guarnizioni",
+        "6 komora · 3 dihtung gume|6 chambers · 3 seals|6 komora · 3 brtve|6 Kammern · 3 Dichtungen|6 camere · 3 guarnizioni",
       ],
-      finish: swatches.slice(0, 4),
-      hardware: fittings,
-      ...glazing,
+      finish: [
+        "Bela|White|Bijela|Weiß|Bianco",
+        "Antracit|Anthracite|Antracit|Anthrazit|Antracite",
+        "Orah|Walnut|Orah|Nussbaum|Noce",
+        "Zlatni hrast|Golden oak|Zlatni hrast|Goldeiche|Rovere dorato",
+      ],
+      hardware: ["MACO", "Vorne"],
+      layers: [
+        "Dvoslojno|Double|Dvoslojno|Zweifach|Doppio",
+        "Troslojno|Triple|Troslojno|Dreifach|Triplo",
+      ],
+      glass: [
+        "Obično|Standard|Obično|Standard|Standard",
+        "Niskoemisiono sa argonom|Low-E with argon|Niskoemisijsko s argonom|Low-E mit Argon|Basso emissivo con argon",
+        "4S · Četiri godišnja doba|4S · Four seasons|4S · Četiri godišnja doba|4S · Vier Jahreszeiten|4S · Quattro stagioni",
+      ],
     },
-  ],
-  [
-    "alu",
-    0,
-    "ALU stolarija|Aluminium windows and doors|ALU stolarija|Aluminiumfenster und -türen|Serramenti in alluminio",
-    "Za grejane prostore razmotrite profil sa termo-prekidom koji usporava prenos toplote. Za unutrašnje pregrade često je dovoljan hladni profil. Navedite RAL šifru ili opišite završnu obradu.|Thermally broken frames help limit heat transfer in heated rooms. Uninsulated profiles often suit internal partitions. Specify a RAL code or describe the finish.|Za grijane prostore razmotrite profil s toplinskim prekidom. Za unutarnje pregrade često je dovoljan hladni profil. Navedite RAL oznaku ili opišite završnu obradu.|Thermisch getrennte Profile reduzieren Wärmeverluste in beheizten Räumen. Für Innenwände genügen oft ungedämmte Profile. Geben Sie die RAL-Nummer oder Oberfläche an.|I profili a taglio termico limitano le dispersioni nei locali riscaldati. Per i divisori interni spesso basta un profilo freddo. Indica il codice RAL o descrivi la finitura.",
-    "alu",
-    {
+  },
+  {
+    id: "alu",
+    group: 0,
+    title:
+      "ALU stolarija|Aluminium windows and doors|ALU stolarija|Aluminiumfenster und -türen|Serramenti in alluminio",
+    body: "Za velike prozore, balkonska vrata i svetle prostorije biramo aluminijumske profile Aluris i Alumil. Čvrstina aluminijuma omogućava da i veće staklene površine uokvirimo svedenim linijama.\n\nZa prostorije u kojima boravite preporučujemo tople profile sa termo-prekidom. Za unutrašnje pregrade i negrejane prostore dostupni su i hladni profili.|For large windows, balcony doors and light-filled rooms, we work with Aluris and Alumil. The strength of aluminium lets us frame generous areas of glass with clean, slender lines.\n\nFor living spaces we recommend thermally broken profiles. Uninsulated profiles are also available for internal partitions and unheated spaces.|Za velike prozore, balkonska vrata i svijetle prostorije biramo aluminijske profile Aluris i Alumil. Čvrstoća aluminija omogućuje da i velike staklene površine uokvirimo jednostavnim, vitkim linijama.\n\nZa stambene prostorije preporučujemo tople profile s toplinskim prekidom. Za unutarnje pregrade i negrijane prostore dostupni su i hladni profili.|Für große Fenster, Balkontüren und lichtdurchflutete Räume setzen wir auf Aluminiumprofile von Aluris und Alumil. Dank der Stabilität von Aluminium lassen sich auch große Glasflächen schlank einfassen.\n\nFür Wohnräume empfehlen wir thermisch getrennte Profile. Für Innenwände und unbeheizte Bereiche bieten wir auch ungedämmte Profile an.|Per grandi finestre, portefinestre e ambienti luminosi scegliamo i profili in alluminio Aluris e Alumil. La robustezza del materiale consente di incorniciare ampie superfici vetrate con linee sottili ed essenziali.\n\nPer gli ambienti abitati consigliamo profili a taglio termico. Per divisori interni e locali non riscaldati proponiamo anche profili a taglio freddo.",
+    image: "/foto/alu.webp",
+    fields: {
       brand: ["Aluris", "Alumil"],
       profile: [
         "Topli · sa termo-prekidom|Thermally broken|Topli · s toplinskim prekidom|Thermisch getrennt|A taglio termico",
         "Hladni · bez termo-prekida|Non-thermally broken|Hladni · bez toplinskog prekida|Ungedämmt|A taglio freddo",
       ],
-      finish: coat,
-      hardware: [...fittings, "Stublina"],
-      ...glazing,
+      finish: [
+        "Bela|White|Bijela|Weiß|Bianco",
+        "Antracit|Anthracite|Antracit|Anthrazit|Antracite",
+        "Orah|Walnut|Orah|Nussbaum|Noce",
+        "Zlatni hrast|Golden oak|Zlatni hrast|Goldeiche|Rovere dorato",
+        "Eloksirani aluminijum|Anodised aluminium|Eloksirani aluminij|Eloxiertes Aluminium|Alluminio anodizzato",
+      ],
+      hardware: ["MACO", "Vorne", "Stublina"],
+      layers: [
+        "Dvoslojno|Double|Dvoslojno|Zweifach|Doppio",
+        "Troslojno|Triple|Troslojno|Dreifach|Triplo",
+      ],
+      glass: [
+        "Obično|Standard|Obično|Standard|Standard",
+        "Niskoemisiono sa argonom|Low-E with argon|Niskoemisijsko s argonom|Low-E mit Argon|Basso emissivo con argon",
+        "4S · Četiri godišnja doba|4S · Four seasons|4S · Četiri godišnja doba|4S · Vier Jahreszeiten|4S · Quattro stagioni",
+      ],
     },
-  ],
-  [
-    "klizni",
-    0,
-    "Klizni sistemi|Sliding systems|Klizni sustavi|Schiebesysteme|Sistemi scorrevoli",
-    "Za prozore i vrata PSK omogućava kip i pomeranje krila u stranu. Kod HST sistema krilo se podiže i klizi uz drugi deo otvora.|PSK windows and doors tilt for ventilation and slide sideways. HST lifts the panel before it slides past the other section.|Za prozore i vrata PSK omogućuje otklop i pomicanje krila u stranu. Kod HST sustava krilo se podiže i klizi uz drugi dio otvora.|PSK-Fenster und -Türen lassen sich kippen und seitlich verschieben. Beim HST wird der Flügel angehoben und zur Seite geschoben.|Con il PSK finestre e porte si aprono a ribalta e scorrono lateralmente. Nell’HST l’anta si solleva e poi scorre.",
-    "klizni",
-    {
-      material: frame,
+  },
+  {
+    id: "ulazna",
+    group: 0,
+    title:
+      "Ulazna vrata|Entrance doors|Ulazna vrata|Haustüren|Porte d’ingresso",
+    body: "Ulazna vrata izrađujemo od PVC-a ili aluminijuma. Od jednostavnih ravnih površina do dekorativnih detalja od inoksa, izgled vrata možete uskladiti sa fasadom i stolarijom.\n\nNudimo širok izbor PVC i INOX panela, a poseban dezen možemo poručiti po vašoj želji. Uz odabrani panel birate oblik i dužinu rukohvata.|Our PVC and aluminium entrance doors range from smooth, understated panels to decorative stainless steel details, coordinated with your façade and windows.\n\nChoose from a wide selection of PVC and stainless steel panels or ask us to order a particular design. Complete the door with a pull handle in your preferred shape and length.|Ulazna vrata izrađujemo od PVC-a ili aluminija. Od jednostavnih ravnih površina do ukrasnih detalja od inoksa, izgled vrata možete uskladiti s pročeljem i stolarijom.\n\nNudimo širok izbor PVC i INOX panela, a poseban uzorak možemo naručiti po želji. Uz panel birate oblik i duljinu rukohvata.|Unsere Haustüren aus Kunststoff oder Aluminium lassen sich von der glatten Oberfläche bis zum Edelstahldetail auf Ihre Fassade und Fenster abstimmen.\n\nWir bieten zahlreiche Füllungen aus PVC oder Edelstahl und bestellen auf Wunsch besondere Designs. Form und Länge des Stoßgriffs wählen Sie passend dazu.|Realizziamo porte d’ingresso in PVC o alluminio, dalle superfici essenziali ai dettagli decorativi in acciaio inox, in armonia con la facciata e le finestre.\n\nProponiamo un’ampia scelta di pannelli in PVC e acciaio inox e possiamo ordinare il disegno desiderato. Potete scegliere forma e lunghezza del maniglione.",
+    image: "/foto/vrata.webp",
+    fields: {
+      material: ["PVC", "ALU"],
+      panel: ["PVC", "INOX"],
+    },
+  },
+  {
+    id: "klizni",
+    group: 0,
+    title:
+      "Klizni sistemi|Sliding systems|Klizni sustavi|Schiebesysteme|Sistemi scorrevoli",
+    body: "Klizna vrata i prozori povezuju dnevni boravak sa terasom ili dvorištem i ostavljaju više mesta za nameštaj uz otvor. Izrađujemo ih od PVC-a i aluminijuma.\n\nKod uskočno-kliznog sistema (PSK) krilo se najpre izvuče prema vama, zatim klizi u stranu. Možete ga otvoriti i na kip. Kod podizno-kliznog sistema (HST) podizanjem velike ručice za 90° oslobađate krilo koje zatim klizi pravo po šini.|Sliding windows and doors connect your living room with a terrace or garden, leaving more room for furniture nearby. We make them in PVC and aluminium.\n\nA tilt-and-slide sash (PSK) first moves towards you, then slides sideways. It also tilts for ventilation. On a lift-and-slide system (HST), the long handle lifts the sash onto its rollers so it slides straight along the track.|Klizna vrata i prozori povezuju dnevni boravak s terasom ili vrtom i ostavljaju više mjesta za namještaj. Izrađujemo ih od PVC-a i aluminija.\n\nKod otklopno-kliznog sustava (PSK) krilo se prvo izvuče prema vama, a zatim klizi u stranu. Možete ga otvoriti i na otklop. Kod podizno-kliznog sustava (HST) duga ručka rasterećuje krilo koje klizi ravno po vodilici.|Schiebefenster und -türen aus Kunststoff oder Aluminium verbinden Ihren Wohnraum mit der Terrasse oder dem Garten und lassen Platz für Möbel.\n\nBeim PSK-System bewegt sich der Flügel zuerst auf Sie zu und gleitet dann zur Seite. Zum Lüften lässt er sich kippen. Beim HST-System hebt der lange Griff den Flügel auf die Laufrollen. Er gleitet gerade auf der Schiene.|Finestre e porte scorrevoli in PVC o alluminio collegano il soggiorno alla terrazza o al giardino e lasciano spazio per i mobili.\n\nNel sistema PSK l’anta si sposta prima verso di voi, poi scorre di lato. Si può anche aprire a ribalta. Nel sistema alzante scorrevole HST il maniglione solleva l’anta sui carrelli e l’anta scorre in linea sul binario.",
+    image: "/foto/klizni.webp",
+    fields: {
+      material: ["PVC", "ALU"],
       how: [
         "PSK · Uskočno-klizni|PSK · Tilt and slide|PSK · Otklopno-klizni|PSK · Parallel-Schiebe-Kipp|PSK · Scorrevole a ribalta",
         "HST · Podizno-klizni|HST · Lift and slide|HST · Podizno-klizni|HST · Hebeschiebe|HST · Alzante scorrevole",
       ],
-      ...glazing,
-    },
-  ],
-  [
-    "ulazna",
-    0,
-    "Ulazna vrata|Entrance doors|Ulazna vrata|Haustüren|Porte d’ingresso",
-    "Pošaljite primer vrata koja vam se dopadaju. Kod više dobavljača tražimo odgovarajući PVC ili INOX panel. Birate rukohvat i možete zatražiti skrivene šarke.|Send an example you like. We source PVC and stainless steel panels from several suppliers. Choose a pull handle and request concealed hinges.|Pošaljite primjer vrata. Kod više dobavljača tražimo PVC ili INOX ploču. Odaberite rukohvat i zatražite skrivene šarke.|Senden Sie uns ein Beispiel. Wir beziehen PVC- oder Edelstahlfüllungen von mehreren Anbietern. Griffe nach Wahl und verdeckte Bänder auf Anfrage.|Inviaci un esempio. Cerchiamo pannelli in PVC o acciaio inox presso diversi fornitori. Scegli il maniglione e richiedi le cerniere a scomparsa.",
-    "vrata",
-    { material: frame, panel: ["PVC", "INOX"] },
-  ],
-  [
-    "sigurnosna",
-    0,
-    "Sigurnosna vrata za stan|Security doors for flats|Protuprovalna vrata za stan|Wohnungssicherheitstüren|Porte blindate",
-    "Blindirana vrata u tri standardne dimenzije. Gledano sa strane na kojoj vidite šarke, izaberite levo ili desno.|Three standard sizes. Choose left or right as viewed from the hinge side.|Tri standardne dimenzije. Odaberite lijevo ili desno gledano sa strane na kojoj vidite šarke.|Drei Standardgrößen. Wählen Sie links oder rechts von der Bandseite aus gesehen.|Tre misure standard. Scegli destra o sinistra guardando la porta dal lato delle cerniere.",
-    "vrata",
-    {
-      size: ["90 × 202 cm", "95 × 205 cm", "100 × 205 cm"],
-      how: [
-        "Levo|Left|Lijevo|Links|Sinistra",
-        "Desno|Right|Desno|Rechts|Destra",
+      layers: [
+        "Dvoslojno|Double|Dvoslojno|Zweifach|Doppio",
+        "Troslojno|Triple|Troslojno|Dreifach|Triplo",
+      ],
+      glass: [
+        "Obično|Standard|Obično|Standard|Standard",
+        "Niskoemisiono sa argonom|Low-E with argon|Niskoemisijsko s argonom|Low-E mit Argon|Basso emissivo con argon",
+        "4S · Četiri godišnja doba|4S · Four seasons|4S · Četiri godišnja doba|4S · Vier Jahreszeiten|4S · Quattro stagioni",
       ],
     },
-  ],
-  [
-    "sobna",
-    0,
-    "Sobna vrata|Interior doors|Sobna vrata|Innentüren|Porte interne",
-    "Medijapan sa dekorativnom folijom u različitim bojama i dezenima. Vrata poručujemo po meri i nemamo ih na stanju. Rok isporuke potvrđujemo uz ponudu.|MDF with decorative foil in various colours and patterns. Made to order, not stocked. Lead time is confirmed with the quote.|Medijapan s dekorativnom folijom u raznim bojama i uzorcima. Vrata naručujemo po mjeri i nemamo ih na zalihi. Rok potvrđujemo uz ponudu.|MDF mit Dekorfolie in verschiedenen Farben und Mustern. Maßanfertigung ohne Lagerbestand. Lieferzeit auf Anfrage.|MDF con pellicola decorativa in vari colori e motivi. Solo su misura, senza scorte. Tempi confermati nel preventivo.",
-    "kvaka",
-    {},
-  ],
-  [
-    "roletne",
-    1,
-    "Roletne|Roller shutters|Rolete|Rollläden|Avvolgibili",
-    "Spoljašnja ili unutrašnja kutija sa mogućnošću integrisanog komarnika. Izaberite materijal svakog dela i način upravljanja.|External or internal box with optional built-in flyscreen. Choose the material for each component and how to operate it.|Vanjska ili unutarnja kutija s mogućnošću ugradnje komarnika. Odaberite materijal svakog dijela i način upravljanja.|Außen- oder Innenkasten mit optionalem Insektenschutz. Wählen Sie Material und Bedienung.|Cassonetto esterno o interno con zanzariera integrabile. Scegli i materiali e il tipo di comando.",
-    "roletne",
-    {
+  },
+  {
+    id: "roletne",
+    group: 1,
+    title: "Roletne|Roller shutters|Rolete|Rollläden|Avvolgibili",
+    body: "Leti roletne zaustavljaju sunčeve zrake pre nego što stignu do stakla i pomažu da se prostorija manje zagreva. Uveče pružaju privatnost i zamračenje, a spuštene lamelice štite prozor od vetra, kiše i prašine.\n\nUz novi prozor možemo ugraditi integrisanu roletnu. Za postojeću stolariju praktično rešenje je spoljašnja roletna.|In summer, shutters shade the glass before sunlight reaches it, helping rooms stay cooler. At night they provide privacy and darkness. Closed slats also shield the window from wind, rain and dust.\n\nWe can integrate shutters with a new window or fit an external shutter to an existing one.|Ljeti rolete zaustavljaju sunčeve zrake prije nego što dođu do stakla i smanjuju zagrijavanje prostorije. Navečer osiguravaju privatnost i zamračenje, a spuštene lamele štite prozor od vjetra, kiše i prašine.\n\nUz novi prozor možemo ugraditi integriranu roletu. Za postojeću stolariju praktičan je izbor vanjska roleta.|Im Sommer halten Rollläden die Sonne vor der Scheibe ab und verringern die Aufheizung der Räume. Abends sorgen sie für Privatsphäre und Dunkelheit. Geschlossene Lamellen schützen vor Wind, Regen und Staub.\n\nFür neue Fenster bieten wir integrierte Rollläden, für bestehende Fenster Vorbaurollläden an.|In estate gli avvolgibili intercettano il sole prima che raggiunga il vetro e limitano il riscaldamento degli ambienti. La sera offrono privacy e oscuramento. Le stecche chiuse proteggono da vento, pioggia e polvere.\n\nInstalliamo avvolgibili integrati con le finestre nuove ed esterni sui serramenti esistenti.",
+    image: "/foto/roletne.webp",
+    fields: {
       option: [
-        "Spoljašnja|External|Vanjska|Außen|Esterno",
-        "Unutrašnja|Internal|Unutarnja|Innen|Interno",
+        "Integrisana sa novim prozorom|Integrated with a new window|Integrirana s novim prozorom|Mit neuem Fenster integriert|Integrato nella nuova finestra",
+        "Spoljašnja roletna|External shutter|Vanjska roleta|Vorbaurollladen|Avvolgibile esterno",
       ],
-      housing: frame,
-      slats: frame,
-      rails: frame,
+      housing: ["PVC", "ALU"],
+      slats: ["PVC", "ALU"],
+      rails: ["PVC", "ALU"],
       drive: [
-        "Ručno, pomoću gurtne|Manual with strap|Ručno, trakom|Manuell mit Gurt|Manuale con cinghia",
-        ...drive.slice(1),
+        "Ručno|Manual|Ručno|Manuell|Manuale",
+        "Elektromotor|Electric motor|Elektromotor|Elektromotor|Motore elettrico",
       ],
-      screens: ["Da|Yes|Da|Ja|Sì", "Ne|No|Ne|Nein|No"],
-      finish: swatches.slice(0, 5),
+      finish: [
+        "Bela|White|Bijela|Weiß|Bianco",
+        "Antracit|Anthracite|Antracit|Anthrazit|Antracite",
+        "Orah|Walnut|Orah|Nussbaum|Noce",
+        "Zlatni hrast|Golden oak|Zlatni hrast|Goldeiche|Rovere dorato",
+        "Eloksirani aluminijum|Anodised aluminium|Eloksirani aluminij|Eloxiertes Aluminium|Alluminio anodizzato",
+      ],
     },
-  ],
-  [
-    "komarnici",
-    1,
-    "Komarnici|Insect screens|Komarnici|Insektenschutz|Zanzariere",
-    "Za prolaz na terasu praktičan je plise komarnik koji se sklapa u stranu. Za velike otvore nudimo i dvokrilnu verziju.|A pleated screen folds sideways for access to a terrace. We also offer a double version for large openings.|Za izlaz na terasu praktičan je plise komarnik koji se sklapa u stranu. Za velike otvore nudimo dvokrilnu izvedbu.|Plissees lassen sich für den Zugang zur Terrasse seitlich zusammenschieben. Für große Öffnungen gibt es zweiflügelige Modelle.|La rete plissettata si raccoglie lateralmente per accedere al terrazzo. Per grandi aperture proponiamo anche la versione a due ante.",
-    "komarnik",
-    {
+  },
+  {
+    id: "komarnici",
+    group: 1,
+    title: "Komarnici|Insect screens|Komarnici|Insektenschutz|Zanzariere",
+    body: "Uz finu mrežu na prozorima i vratima možete da provetrite prostoriju i uveče, kada svetlo privlači insekte. Plise komarnik se sklapa u stranu i posebno je praktičan za česte izlaske na terasu. Rolo mrežu po potrebi podižete u kutiju, dok je fiksni komarnik jednostavan izbor za prozore na kojima mreža ostaje na mestu.|Fine mesh keeps insects out while you air a room, even when the lights are on at night. Pleated screens fold sideways, ideal for frequent trips to the terrace. Roller screens retract into a cassette, while a fixed screen suits windows where the mesh can stay in place.|Fina mreža štiti od insekata dok prozračujete prostoriju, čak i navečer kad je svjetlo upaljeno. Plise komarnik sklapa se u stranu i praktičan je za česte izlaske na terasu. Rolo mrežu po potrebi podižete u kutiju, a fiksni komarnik prikladan je za prozore na kojima mreža ostaje na mjestu.|Feines Gewebe hält Insekten beim Lüften fern, auch abends bei Licht. Ein seitlich faltbares Plissee eignet sich für häufig genutzte Terrassentüren. Das Rollo verschwindet bei Bedarf im Kasten. Ein fester Rahmen passt an Fenster, an denen das Netz bleiben kann.|Una rete sottile permette di arieggiare la stanza anche la sera, quando la luce attira gli insetti. La plissettata si raccoglie lateralmente ed è comoda per uscire spesso in terrazza. La rete a rullo rientra nel cassonetto, mentre quella fissa resta sempre in posizione.",
+    image: "/foto/komarnik.webp",
+    fields: {
       option: [
         "Fiksni|Fixed|Fiksni|Fest|Fissa",
         "Rolo|Roller|Rolo|Rollo|A rullo",
         "Plise|Pleated|Plise|Plissee|Plissettata",
-        "Dvokrilni plise|Double pleated|Dvokrilni plise|Zweiflügeliges Plissee|Plissettata a due ante",
-        "Integrisani|Integrated|Integrirani|Integriert|Integrata",
       ],
-      finish: [swatches[0], swatches[1], swatches[5], special],
+      finish: [
+        "Bela|White|Bijela|Weiß|Bianco",
+        "Antracit|Anthracite|Antracit|Anthrazit|Antracite",
+        "Braon|Brown|Smeđa|Braun|Marrone",
+        "Posebna plastifikacija|Custom powder coating|Posebna plastifikacija|Pulverbeschichtung nach Wunsch|Verniciatura a polvere personalizzata",
+      ],
     },
-  ],
-  [
-    "garaza",
-    2,
-    groups[2],
-    "Rolo vrata se namotavaju iznad otvora, a segmentna se podižu uz plafon. Za segmentna nudimo pešačka vrata, prozore i svetlosne otvore. Dostupne su različite boje i imitacije drveta.|Roller doors coil above the opening. Sectional doors run along the ceiling and can include a pedestrian door and windows. Choose colours or wood effects.|Rolo vrata namataju se iznad otvora, a sekcijska se podižu uz strop. Moguća su pješačka vrata i prozori. Birajte boje i imitacije drva.|Rolltore wickeln sich über der Öffnung auf. Sektionaltore laufen unter der Decke und sind mit Schlupftüren und Fenstern erhältlich. Farben und Holzdekore nach Wahl.|Le serrande si avvolgono sopra il vano. I portoni sezionali scorrono a soffitto e possono avere porte pedonali e finestre. Vari colori ed effetti legno.",
-    "garaza",
-    {
+  },
+  {
+    id: "garaza",
+    group: 2,
+    title:
+      "Garažna vrata|Garage doors|Garažna vrata|Garagentore|Porte da garage",
+    body: "Garažna vrata biramo prema prostoru iznad otvora i dubini garaže. Rolo vrata se namotavaju u kutiju iznad ulaza i ostavljaju plafon slobodnim. Segmentna vrata se podižu deo po deo i prate plafon garaže. Boju možete uskladiti sa prozorima i roletnama.|The space above the entrance and the depth of your garage help determine the right door. Roller doors coil into a box above the entrance, keeping the ceiling clear. Sectional doors rise panel by panel and slide along the ceiling. Choose a finish to match your windows and shutters.|Garažna vrata biramo prema prostoru iznad otvora i dubini garaže. Rolo vrata namataju se u kutiju iznad ulaza i ostavljaju strop slobodnim. Sekcijska vrata podižu se dio po dio i prate strop garaže. Boju možete uskladiti s prozorima i roletama.|Sturzhöhe und Garagentiefe bestimmen die Wahl des Tores. Rolltore wickeln sich im Kasten über der Einfahrt auf und lassen die Decke frei. Sektionaltore gleiten Segment für Segment unter die Decke. Die Farbe können Sie auf Fenster und Rollläden abstimmen.|Lo spazio sopra l’ingresso e la profondità del garage guidano la scelta. Le serrande si avvolgono nel cassonetto sopra l’ingresso lasciando libero il soffitto. I portoni sezionali salgono pannello dopo pannello e scorrono lungo il soffitto. Potete abbinare il colore a finestre e avvolgibili.",
+    image: "/foto/garaza.webp",
+    fields: {
       option: [
         "Rolo|Roller|Rolo|Rolltor|Avvolgibile",
         "Segmentna|Sectional|Sekcijska|Sektionaltor|Sezionale",
       ],
-      drive,
-    },
-  ],
-  [
-    "fasade",
-    3,
-    groups[3],
-    "Za lokale i poslovne objekte izrađujemo izloge i staklene fasade. Pošaljite crtež sa dimenzijama i rasporedom otvora.|We make shopfronts and glazed façades for commercial buildings. Send a drawing with dimensions and opening positions.|Za lokale i poslovne objekte izrađujemo izloge i staklene fasade. Pošaljite nacrt s mjerama i rasporedom otvora.|Wir fertigen Schaufenster und Glasfassaden für Gewerbeobjekte. Senden Sie uns einen Plan mit Maßen und Öffnungen.|Realizziamo vetrine e facciate in vetro per edifici commerciali. Inviaci un disegno con misure e disposizione delle aperture.",
-    "alu",
-    {
-      brand: ["Aluris", "Alumil"],
-      option: [
-        "Klasična|Conventional|Klasična|Pfosten-Riegel|Tradizionale",
-        "Polustrukturalna|Semi-structural|Polustrukturalna|Halbstrukturell|Semistrutturale",
-        "Strukturalna|Structural|Strukturalna|Strukturell|Strutturale",
-        "Izlog|Shopfront|Izlog|Schaufenster|Vetrina",
+      finish: [
+        "Bela|White|Bijela|Weiß|Bianco",
+        "Antracit|Anthracite|Antracit|Anthrazit|Antracite",
+        "Orah|Walnut|Orah|Nussbaum|Noce",
+        "Zlatni hrast|Golden oak|Zlatni hrast|Goldeiche|Rovere dorato",
+        "Eloksirani aluminijum|Anodised aluminium|Eloksirani aluminij|Eloxiertes Aluminium|Alluminio anodizzato",
       ],
     },
-  ],
-].map(([id, group, title, body, pic, fields]) => ({
-  id,
-  group,
-  title,
-  body,
-  image: "/foto/" + (pic === "kvaka" ? "izrada" : pic) + ".webp",
-  fields,
-}));
+  },
+  {
+    id: "sigurnosna",
+    group: 0,
+    title:
+      "Sigurnosna vrata|Security doors|Protuprovalna vrata|Sicherheitstüren|Porte blindate",
+    body: "Naš prvi izbor za zaštitu ulaza u stan su metalna sigurnosna vrata sa ojačanim ramom. Vrata se zaključavaju u više tačaka duž rama. Izolacija unutar krila ublažava zvukove sa stepeništa i pomaže da toplota ostane u stanu.|For apartment entrances we recommend insulated metal security doors with a reinforced frame. Multiple locking points secure the door along the frame, distributing the load. Insulation inside the door helps quieten stairwell noise and retain warmth.|Za zaštitu stana preporučujemo metalna protuprovalna vrata s ojačanim okvirom. Zaključavanje u više točaka raspoređuje opterećenje duž okvira. Izolacija unutar krila ublažava zvukove sa stubišta i pomaže zadržati toplinu u stanu.|Zum Schutz Ihrer Wohnung empfehlen wir Sicherheitstüren aus Metall mit verstärktem Rahmen. Die Mehrfachverriegelung verteilt die Belastung auf mehrere Stellen am Rahmen. Die Dämmung im Türblatt dämpft Geräusche aus dem Treppenhaus und hilft, Wärme in der Wohnung zu halten.|Per proteggere l’appartamento consigliamo porte blindate in metallo con telaio rinforzato. La serratura multipunto distribuisce il carico lungo il telaio. L’isolamento interno dell’anta attenua i rumori delle scale e aiuta a trattenere il calore.",
+    image: "/foto/sigurnosna.webp",
+    fields: {
+      size: ["90 × 202 cm", "95 × 205 cm", "100 × 205 cm"],
+    },
+  },
+  {
+    id: "sobna",
+    group: 0,
+    title: "Sobna vrata|Interior doors|Sobna vrata|Innentüren|Porte interne",
+    body: "Medijapan ima gustu, ravnu površinu na koju dekorativna folija lepo naleže. Zato na sobnim vratima podjednako dobro izgledaju mirne jednobojne površine i dekori sa izraženom teksturom drveta.\n\nVrata poručujemo po meri svakog otvora i ne držimo ih na stanju. Rok isporuke proveravamo uz ponudu.|The dense, smooth surface of MDF gives decorative foil an even base. It brings out both subtle solid colours and the grain of wood-effect finishes.\n\nWe order each door to measure and do not hold stock. We confirm the lead time with your quote.|Medijapan ima gustu, ravnu površinu na koju dekorativna folija lijepo prianja. Na sobnim vratima jednako dobro izgledaju nježne jednobojne površine i dekori s izraženom teksturom drva.\n\nVrata naručujemo po mjeri i nemamo ih na zalihi. Rok isporuke potvrđujemo uz ponudu.|Die dichte, glatte Oberfläche von MDF ist eine ideale Grundlage für Dekorfolien. Dezente Unifarben und ausgeprägte Holzmaserungen kommen gleichermaßen zur Geltung.\n\nJede Tür wird nach Maß bestellt. Wir führen keine Lagerware und bestätigen die Lieferzeit mit dem Angebot.|La superficie liscia e compatta dell’MDF offre una base uniforme alla pellicola decorativa. Valorizza sia i colori pieni e delicati sia le venature dei decori effetto legno.\n\nOrdiniamo ogni porta su misura, senza scorte a magazzino. Confermiamo i tempi di consegna con il preventivo.",
+    image: "/foto/sobna.webp",
+    fields: {},
+  },
+  {
+    id: "fasade",
+    group: 3,
+    title:
+      "Staklene fasade|Glass façades|Staklene fasade|Glasfassaden|Facciate in vetro",
+    body: "Za poslovne i druge objekte većih dimenzija izrađujemo i montiramo staklene fasade. Velike zastakljene površine uvode dnevno svetlo dublje u prostor. Raspored staklenih polja i linije fasade usklađujemo sa arhitekturom zgrade i zahtevima projekta.|We fabricate and install glass façades for commercial buildings and other large projects. Expanses of glazing bring daylight deeper into the interior. We align the panes and the lines of the façade with the architecture and project requirements.|Za poslovne i druge veće objekte izrađujemo i ugrađujemo staklene fasade. Velike ostakljene površine uvode dnevno svjetlo dublje u prostor. Raspored staklenih polja i linije pročelja usklađujemo s arhitekturom zgrade i zahtjevima projekta.|Wir fertigen und montieren Glasfassaden für Geschäftsgebäude und andere große Bauvorhaben. Große Glasflächen bringen Tageslicht weit ins Gebäude. Die Gliederung der Fassade stimmen wir auf die Architektur und die Projektvorgaben ab.|Realizziamo e installiamo facciate in vetro per edifici commerciali e altri immobili di grandi dimensioni. Le ampie vetrate portano la luce naturale in profondità. Adattiamo la scansione dei vetri e le linee della facciata all’architettura e al progetto.",
+    image: "/foto/fasade.webp",
+    fields: {},
+  },
+];
 export const defaults = {
   theme: "teget",
   phone: "063 416 033",

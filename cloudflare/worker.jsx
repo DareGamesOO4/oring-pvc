@@ -77,6 +77,8 @@ async function handle(req, env, ctx) {
   const [, lang, slug = "", ...extra] = path.split("/");
   if (path !== "/sitemap.xml" && (!keys.includes(lang) || extra.length))
     return text("404", "text/plain", 404);
+  if (/^ponuda-[0-3]$/.test(slug))
+    return Response.redirect(origin + route(lang, "ponuda"), 301);
   const { c } = await config(env.DB);
   c.projects = c.projects.filter((x) => x.visible);
   c.items = Object.fromEntries(
@@ -91,7 +93,6 @@ async function handle(req, env, ctx) {
       "o-nama",
       "ponuda",
       "upit",
-      ...new Set(items.map((x) => "ponuda-" + x.group)),
       ...items.map((x) => x.id),
       ...(c.projects.length ? ["radovi", ...c.projects.map((x) => x.id)] : []),
     ];
