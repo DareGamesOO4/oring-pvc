@@ -1343,9 +1343,72 @@ header .customLogo img {
   font-size: 1.1rem;
   line-height: 1.65;
 }
-.product img:is(.pic-sobna, .pic-sigurnosna, .pic-fasade) {
+.product img.pic-sobna {
   aspect-ratio: 1.55;
   object-position: center 51%;
+}
+/* Keep the locks and the reflected sky in frame at narrow card widths. */
+.catalog .group .pic-sigurnosna,
+.product img.pic-sigurnosna {
+  object-position: center 55%;
+}
+.catalog .group .pic-fasade,
+.product img.pic-fasade {
+  object-position: center 57%;
+}
+.product img:is(.pic-sigurnosna, .pic-fasade) {
+  aspect-ratio: 1.08;
+  max-height: min(490px, 58svh);
+}
+.photoOpen {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  border-radius: 10px;
+}
+.photoOpen span,
+.photoDialog button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: #021029ba;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  font:
+    28px/1 Arial,
+    sans-serif;
+}
+.photoOpen span {
+  bottom: 12px;
+}
+.photoDialog button {
+  top: 12px;
+}
+.photoDialog {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 92dvh;
+}
+.photoDialog::backdrop {
+  background: #000815de;
+}
+.product .photoDialog img {
+  aspect-ratio: auto;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 92dvh;
+}
+html:has(.photoDialog[open]) {
+  overflow: hidden;
 }
 .ral {
   display: block;

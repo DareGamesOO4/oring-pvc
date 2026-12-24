@@ -341,6 +341,7 @@ export function Site({ c, lang, slug, sitekey, preview }) {
               {items.map((x, i) => (
                 <A key={x.id} class="group" to={x.id}>
                   <img
+                    class={"pic-" + x.id}
                     src={x.image}
                     alt=""
                     loading={page && i < 5 ? "eager" : "lazy"}
@@ -587,13 +588,62 @@ const colors = [
   "#9ca1a7",
   "#543328",
 ];
+function ProductPhoto({ p, title, t }) {
+  const dialog = useRef();
+  const photo = <img class={"cover pic-" + p.id} src={p.image} alt={title} />;
+  if (!["sigurnosna", "fasade"].includes(p.id)) return photo;
+  return (
+    <>
+      <button
+        class="photoOpen"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={t("fullPhoto") + " · " + title}
+        onClick={() => dialog.current.showModal()}
+      >
+        {photo}
+        <span aria-hidden="true">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6" />
+          </svg>
+        </span>
+      </button>
+      <dialog
+        ref={dialog}
+        class="photoDialog"
+        aria-label={title}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current.close();
+        }}
+      >
+        <img src={p.image} alt={title} />
+        <button
+          type="button"
+          aria-label={t("close")}
+          onClick={() => dialog.current.close()}
+        >
+          ×
+        </button>
+      </dialog>
+    </>
+  );
+}
 function Product({ p, related, t, name, A, quoteButton, value, update }) {
   return (
     <section class="wrap pad">
       <A to="ponuda">← {t("catalog")}</A>
       <div class="product">
         <div>
-          <img class={"cover pic-" + p.id} src={p.image} alt={name(p.title)} />
+          <ProductPhoto p={p} title={name(p.title)} t={t} />
           <Demo {...{ p, t, value, update }} />
         </div>
         <article>

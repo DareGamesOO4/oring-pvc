@@ -106,6 +106,15 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     assert.equal(r.status, 200, path);
     const html = await r.text();
     const [, lang, slug = ""] = path.split("/");
+    for (const id of ["sigurnosna", "fasade"]) {
+      if (slug === id || !slug || slug === "ponuda") {
+        const { image } = products.find((item) => item.id === id);
+        assert.ok(html.includes('src="' + image + '"'), path);
+      }
+    }
+    const hasPhoto = ["sigurnosna", "fasade"].includes(slug);
+    assert.equal(html.includes('class="photoDialog"'), hasPhoto, path);
+    if (hasPhoto) assert.ok(html.includes(tr(ui.fullPhoto, lang)), path);
     const faq =
       html.split('class="wrap pad faq"')[1]?.split("</section>")[0] || "";
     if (["", "o-nama", "pvc", "alu", "ulazna", "klizni"].includes(slug)) {
