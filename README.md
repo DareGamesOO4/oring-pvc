@@ -12,7 +12,7 @@ Aktivni sajt je u direktorijumu [cloudflare](cloudflare). Cloudflare Worker posl
 
 ## Ponuda i izvori
 
-Na početnoj strani između uvodne fotografije i deset kategorija nalazi se interaktivan prikaz prozora. Može se rotirati prevlačenjem ili klizačem. Model i presek iz `window.jsx` služe za objašnjenje konstrukcije. Za proizvodnju i ponudu konkretnog otvora potrebna je odgovarajuća tehnička dokumentacija. Fotografije proizvoda služe kao ilustracije. Za završene projekte koristite odeljak **Projekti** sa sopstvenim fotografijama.
+Na početnoj strani nakon uvodne fotografije sledi deset kategorija proizvoda. Fotografije proizvoda služe kao ilustracije. Za završene projekte koristite odeljak **Projekti** sa sopstvenim fotografijama.
 
 - Tehnički opisi koriste ponudu firme ORING i materijale proizvođača [Deceuninck](https://www.deceuninck.hr/hr-hr/prozori/elegant-pvc-prozori.html), [MACO MULTI](https://www.maco.eu/en-GB/Products-Services/Window-solutions/Tilt-Turn), [Vorne za PVC](https://www.vorne.com.tr/en/products/pvc-window-systems/132) i [Vorne za ALU](https://www.vorne.com.tr/en/products/aluminum-window-systems-euro-channel/134). Podaci o dubinama, dihtung gumama, bojama i dimenzijama vrata odnose se na ponudu ORING-a.
 - Znakovi partnera učitavaju se lokalno. Izvori su [Deceuninck](https://www.deceuninck.co.uk/app/themes/deceuninck/dist/assets/images/logo.svg) uz oznaku Inoutic, [Aluris](https://aluris.rs/wp-content/uploads/2022/12/Logo-250.png), [Alumil](https://commons.wikimedia.org/wiki/File:Alumil_logo.jpg), [MACO](https://www.maco.eu/assets/img/logos/maco.svg) i [Vorne](https://www.vorne.com.tr/dosyalar/2022/4/logo-en-93818.svg). Žigovi pripadaju njihovim vlasnicima.

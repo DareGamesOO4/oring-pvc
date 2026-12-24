@@ -8,7 +8,6 @@ import {
   catalog,
   palette,
 } from "./texts.js";
-import { WindowStudy } from "./window";
 const partners = [
   ["Deceuninck – Inoutic", "deceuninck.svg", "https://www.deceuninck.hr/"],
   ["Aluris", "aluris.png", "https://aluris.rs/"],
@@ -335,9 +334,6 @@ export function Site({ c, lang, slug, sitekey, preview }) {
             </div>
           </section>
         )}
-        {!page && items.some((item) => item.id === "pvc") && (
-          <WindowStudy t={t} motion={c.motion} />
-        )}
         {(!page || page === "ponuda") && (
           <section class="wrap pad" id="ponuda">
             <Heading class="sectionTitle">{t("catalog")}</Heading>
@@ -384,7 +380,9 @@ export function Site({ c, lang, slug, sitekey, preview }) {
               {[
                 ["measure", "guide"],
                 ["when", "time"],
-                ...(!p || p.fields.glass ? [["glass", "glassHelp"]] : []),
+                ...(!p || ["pvc", "alu", "ulazna", "klizni"].includes(p.id)
+                  ? [["removal", "removalHelp"]]
+                  : []),
               ].map(([k, v]) => (
                 <details>
                   <summary>{t(k)}</summary>

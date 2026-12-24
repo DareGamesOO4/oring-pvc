@@ -86,9 +86,13 @@ test("all languages, catalog, route links, metadata and asset responses", async 
   for (const lang of keys) {
     const home = await (await req("/" + lang)).text();
     const hero = home.indexOf('class="hero"'),
-      study = home.indexOf('class="study"'),
       catalog = home.indexOf('id="ponuda"');
-    assert.ok(hero >= 0 && hero < study && study < catalog);
+    assert.ok(hero >= 0 && hero < catalog);
+    assert.doesNotMatch(home, /class="study"|<canvas/);
+    assert.match(
+      home.slice(hero, catalog),
+      /<\/section>\s*<section class="wrap pad" $/,
+    );
     assert.equal((home.match(/class="group"/g) || []).length, 10);
     assert.doesNotMatch(home, /ponuda-[0-3]/);
   }
@@ -101,6 +105,16 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     const r = await req(path);
     assert.equal(r.status, 200, path);
     const html = await r.text();
+    const [, lang, slug = ""] = path.split("/");
+    const faq =
+      html.split('class="wrap pad faq"')[1]?.split("</section>")[0] || "";
+    if (["", "o-nama", "pvc", "alu", "ulazna", "klizni"].includes(slug)) {
+      assert.ok(faq.includes(tr(ui.removal, lang)), path);
+      assert.ok(faq.includes(tr(ui.removalHelp, lang)), path);
+    }
+    const glass = "<summary>" + tr(ui.glass, lang) + "</summary>";
+    assert.ok(!faq.includes(glass), path);
+    if (fields[slug]?.glass) assert.ok(html.includes(glass), path);
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
     assert.equal((html.match(/hreflang=/g) || []).length, 6);
     assert.ok(!html.includes("test-owner"));

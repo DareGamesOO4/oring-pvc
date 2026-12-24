@@ -1270,7 +1270,7 @@ header .customLogo img {
   }
 }
 
-/* The house, window study and catalog share the same left edge. */
+/* The house and catalog share the same left edge. */
 @font-face {
   font-family: "DM Sans";
   src: url(/font/dmsans.woff) format("woff");
@@ -1313,88 +1313,8 @@ header .customLogo img {
 .hero .choices a:only-child:hover svg {
   transform: translateY(4px);
 }
-.study {
-  background: var(--wash);
-  overflow: hidden;
-}
-.study .wrap {
-  display: grid;
-  grid-template-columns: 44% 51%;
-  column-gap: 5%;
-  align-items: center;
-  padding-block: clamp(44px, 5vw, 90px);
-}
-.studyCopy {
-  align-self: end;
-}
-.studyCopy h2 {
-  max-width: 14ch;
-}
-.studyCopy p,
-.interact p {
-  font-size: clamp(1rem, 1.18vw, 1.2rem);
-  line-height: 1.55;
-  max-width: 47ch;
-}
-.studyCopy p {
-  margin-top: 20px;
-}
-.model {
-  grid-column: 2;
-  grid-row: 1/3;
-  min-width: 0;
-}
-.model canvas {
-  width: 100%;
-  max-width: 590px;
-  display: block;
-  margin: auto;
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
-}
-.model canvas:active {
-  cursor: grabbing;
-}
-.rotation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  color: var(--body);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-.rotation input {
-  accent-color: var(--navy);
-  background: none;
-  width: min(44%, 162px);
-  padding: 0;
-  min-height: 40px;
-  margin: 0;
-  cursor: ew-resize;
-  border: 0;
-}
-.interact {
-  align-self: start;
-}
-.interact .choiceset {
-  margin: 26px 0 18px;
-}
-.interact button {
-  background: var(--bg);
-  font-weight: 600;
-}
-.interact button:hover,
 .demo button:hover {
   border-color: var(--navy);
-}
-.interact p {
-  min-height: 4.65em;
-}
-.interact small {
-  display: block;
-  color: var(--body);
-  margin-top: 12px;
 }
 .catalog {
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1826,27 +1746,6 @@ header .customLogo img {
   }
 }
 @media (max-width: 840px) {
-  .study .wrap {
-    grid-template-columns: 100%;
-    max-width: 580px;
-  }
-  .studyCopy h2 {
-    max-width: none;
-  }
-  .model {
-    grid-column: 1;
-    grid-row: 2;
-    margin-block: 20px 0;
-  }
-  .model canvas {
-    max-width: 420px;
-  }
-  .interact .choiceset {
-    margin: 15px 0;
-  }
-  .interact p {
-    min-height: 0;
-  }
   .partners > div {
     gap: 22px 6%;
   }
@@ -1892,19 +1791,8 @@ header .customLogo img {
   .site .hero h1 {
     letter-spacing: -0.045em;
   }
-  .studyCopy p {
-    margin-top: 14px;
-  }
   .scene.door {
     width: 102px;
-  }
-  .interact .choiceset {
-    gap: 6px;
-  }
-  .interact .choiceset button {
-    font-size: 0.9rem;
-    flex: 1;
-    padding-inline: 8px;
   }
 }
 @media (max-width: 390px) {

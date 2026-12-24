@@ -59,6 +59,10 @@ export const ui = {
     "Izmerite širinu i visinu od zida do zida na nekoliko mesta. Zapišite najmanju od svake mere u cm. Pre izrade proveravamo mere na objektu.|Measure wall to wall in several places. Note the smallest width and height in cm. We check the measurements on site before production.|Izmjerite širinu i visinu od zida do zida na nekoliko mjesta. Zapišite najmanju od svake mjere u cm. Prije izrade provjeravamo mjere na objektu.|Messen Sie zwischen den Wänden an mehreren Stellen. Notieren Sie die kleinste Breite und Höhe in cm. Vor der Fertigung messen wir vor Ort nach.|Misura la larghezza e l’altezza da muro a muro in più punti. Annota il valore minimo di ciascuna in cm. Verifichiamo le misure sul posto prima della produzione.",
   when: "Kada dobijam cenu i rok?|When will I know the price and lead time?|Kada dobivam cijenu i rok?|Wann erfahre ich Preis und Lieferzeit?|Quando saprò il prezzo e i tempi?",
   time: "Pošaljite opis posla ili projekat. Cenu i rok dogovaramo nakon provere specifikacije.|Send a description or plans. We confirm pricing and timing after reviewing the details.|Pošaljite opis posla ili projekt. Cijenu i rok dogovaramo nakon provjere specifikacije.|Schicken Sie uns eine Beschreibung oder Pläne. Nach Prüfung der Angaben klären wir Preis und Termin.|Invia una descrizione o il progetto. Confermiamo prezzo e tempi dopo aver verificato le specifiche.",
+  removal:
+    "Da li uklanjate i odvozite staru stolariju?|Do you remove and take away old windows and doors?|Uklanjate li i odvozite staru stolariju?|Bauen Sie alte Fenster und Türen aus und transportieren Sie sie ab?|Vi occupate dello smontaggio e del ritiro dei vecchi infissi?",
+  removalHelp:
+    "Da. U upitu navedite da želite i demontažu i odvoz stare stolarije. Obe usluge po dogovoru uključujemo u ponudu za novu stolariju.|Yes. When requesting a quote for new windows or doors, let us know if you need the old ones removed and taken away. We can include both services in your quote by agreement.|Da. Pri upitu za novu stolariju navedite trebate li i demontažu s odvozom. Obje usluge po dogovoru uključujemo u ponudu.|Ja. Geben Sie bei Ihrer Anfrage für neue Fenster oder Türen an, ob Sie auch den Ausbau und Abtransport wünschen. Nach Absprache nehmen wir beide Leistungen in das Angebot auf.|Sì. Quando chiedete un preventivo per i nuovi infissi, indicate se desiderate anche lo smontaggio e il ritiro di quelli esistenti. Possiamo includere entrambi i servizi nel preventivo previo accordo.",
   quick: "Brz upit|Quick request|Brzi upit|Kurzanfrage|Richiesta rapida",
   detail: "Po otvorima|By opening|Po otvorima|Je Öffnung|Per vano",
   name: "Ime i prezime|Full name|Ime i prezime|Vor- und Nachname|Nome e cognome",
@@ -117,25 +121,6 @@ export const ui = {
     "Naši partneri|Our partners|Naši partneri|Unsere Partner|I nostri partner",
   browse:
     "Pogledajte ponudu|Browse products|Pogledajte ponudu|Produkte entdecken|Scopri i prodotti",
-  focus:
-    "Deceuninck prozor izbliza|A closer look at Deceuninck|Deceuninck prozor izbliza|Deceuninck im Detail|Deceuninck da vicino",
-  full: "Prozor|Window|Prozor|Fenster|Finestra",
-  blind: "Roletna|Shutter|Roleta|Rollladen|Avvolgibile",
-  cut: "Presek|Section|Presjek|Querschnitt|Sezione",
-  rotate:
-    "Okrenite prikaz|Rotate view|Okrenite prikaz|Ansicht drehen|Ruota la vista",
-  sample:
-    "Ilustrativni prikaz|Illustrative model|Ilustrativni prikaz|Schematische Darstellung|Modello illustrativo",
-  windowIntro:
-    "Šest komora u belgijskom Deceuninck profilu, tri dihtung gume i troslojno staklo zajedno čuvaju toplotu i ublažavaju buku sa ulice.|Six chambers in the Belgian Deceuninck profile, three rubber seals and triple glazing work together to retain heat and reduce street noise.|Šest komora u belgijskom profilu Deceuninck, tri brtve i troslojno staklo zajedno čuvaju toplinu i ublažavaju uličnu buku.|Sechs Kammern im belgischen Deceuninck-Profil, drei Dichtungen und Dreifachglas halten Wärme im Raum und dämpfen Straßenlärm.|Sei camere nel profilo belga Deceuninck, tre guarnizioni e triplo vetro trattengono il calore e attenuano i rumori della strada.",
-  fullInfo:
-    "MACO okov omogućava lako otvaranje i precizno zatvaranje krila. Roletna iznad prozora klizi kroz proširene bočne vođice.|MACO hardware supports the sash. The shutter box sits above the window with wide guides on both sides.|MACO okov nosi krilo. Iznad prozora je kutija rolete, a sa strane proširene vodilice.|MACO-Beschläge tragen den Flügel. Über dem Fenster sitzt der Rollladenkasten, seitlich die breiten Führungsschienen.|La ferramenta MACO sostiene l’anta. Il cassonetto è sopra la finestra, con guide laterali maggiorate.",
-  openInfo:
-    "Ručica pokreće MACO mehanizam po obodu krila. Kada zatvorite prozor, krilo ravnomerno naleže na dihtung gume.|The handle operates the MACO mechanism around the sash. When closed, the sash presses evenly against the seals.|Ručka pokreće MACO mehanizam po obodu krila. Pri zatvaranju krilo ravnomjerno prianja uz brtve.|Der Griff bewegt den umlaufenden MACO-Beschlag. Beim Schließen liegt der Flügel gleichmäßig an den Dichtungen an.|La maniglia aziona il meccanismo MACO lungo l’anta. Alla chiusura l’anta aderisce in modo uniforme alle guarnizioni.",
-  blindInfo:
-    "Proširene vođice pridržavaju lamelice i štite bočne ivice prozora. Spuštena roletna štiti prozor od sunca i vremenskih uticaja.|Wide side guides keep the slats aligned. The lowered shutter shields the window from sunlight and weather.|Proširene vodilice drže lamele u ravnini. Spuštena roleta štiti prozor od sunca i vremenskih utjecaja.|Breite Schienen führen die Lamellen. Der geschlossene Rollladen schützt das Fenster vor Sonne und Witterung.|Le guide allargate mantengono allineate le stecche. L’avvolgibile abbassato protegge dal sole e dalle intemperie.",
-  cutInfo:
-    "U središnjoj komori je čelično ojačanje. Debljinu čelika biramo prema dimenzijama i konstrukciji otvora.|The central chamber houses a steel reinforcement. Steel thickness depends on the size and construction of the opening.|U središnjoj komori je čelično ojačanje. Debljinu čelika biramo prema dimenzijama i konstrukciji otvora.|In der mittleren Kammer sitzt die Stahlverstärkung. Die Stahlstärke richtet sich nach den Maßen und der Konstruktion der Öffnung.|La camera centrale contiene un rinforzo in acciaio. Lo spessore dipende dalle dimensioni e dalla struttura del vano.",
 };
 export const swatches = [
   "Bela|White|Bijela|Weiß|Bianco",
