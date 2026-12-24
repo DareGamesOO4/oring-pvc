@@ -65,7 +65,8 @@ function validate(c) {
     /^\/(?:media\/[\da-f-]{36}|foto\/[a-z]+\.webp|oring\.webp)$/.test(u);
   const str = (s) => typeof s === "string" && s.length <= 10000;
   check(
-    [c.hero, c.logo, c.story].every(image) &&
+    [c.hero, c.story].every(image) &&
+      (c.logo === defaults.logo || image(c.logo)) &&
       [c.address, c.office, c.hours, c.hoursNote].every(str),
   );
   check(

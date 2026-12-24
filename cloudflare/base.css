@@ -81,14 +81,15 @@ header .wrap {
 }
 header .wrap > a:first-child {
   display: block;
-  overflow: hidden;
-  aspect-ratio: 548/191;
-  width: 131px;
+  aspect-ratio: 548 / 190;
+  width: 148px;
   flex-shrink: 0;
 }
 header img {
   width: 100%;
-  filter: contrast(1.14);
+  height: 100%;
+  object-fit: contain;
+  object-position: left;
 }
 nav {
   gap: clamp(26px, 3.6vw, 68px);
@@ -356,7 +357,7 @@ details p,
     --head: 70px;
   }
   header .wrap > a:first-child {
-    width: 101px;
+    width: min(114px, 36vw);
   }
   header .wrap {
     gap: 18px;
@@ -506,7 +507,10 @@ details p,
   --body: #ccdaea;
   color-scheme: dark;
 }
-.night header img {
+.night header .wordmark img {
+  filter: brightness(0) invert(1);
+}
+.night header .customLogo img {
   filter: grayscale(1) invert(1) contrast(2);
   mix-blend-mode: screen;
 }
@@ -1253,9 +1257,7 @@ legend {
 }
 
 header .customLogo img {
-  height: 100%;
-  object-fit: contain;
-  object-position: left;
+  filter: contrast(1.14);
 }
 @media (max-width: 760px) and (max-height: 450px) {
   nav.open {

@@ -339,7 +339,7 @@ export const defaults = {
   hours: "08.00–16.00",
   hoursNote: "",
   hero: "/foto/kuca.webp",
-  logo: "/oring.webp",
+  logo: "/oring.svg",
   story: "/foto/izrada.webp",
   motion: true,
   serif: false,

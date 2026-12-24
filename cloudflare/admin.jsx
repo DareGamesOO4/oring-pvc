@@ -1,7 +1,16 @@
 import { render } from "preact";
 import { useState as state, useEffect as effect } from "preact/hooks";
 import { Site } from "./site";
-import { keys, ui, palette, products, states, tr, catalog } from "./texts";
+import {
+  keys,
+  ui,
+  palette,
+  products,
+  states,
+  tr,
+  catalog,
+  defaults,
+} from "./texts";
 const request = async (route, data) => {
   const r = await fetch(
     "/api/" + route,
@@ -182,7 +191,7 @@ function Leads({ data, run, refresh, more }) {
             </summary>
             <div class="sheet">
               <div class="smallLogo">
-                <img src="/oring.webp" width="100" alt="ORING" />
+                <img src={defaults.logo} width="100" alt="ORING" />
               </div>
               <p>
                 ORING d.o.o. Niš · {data.contact.phone} · {data.contact.email}
@@ -332,7 +341,7 @@ function Panel() {
     return (
       <section class="login">
         <div class="smallLogo">
-          <img width="100" src="/oring.webp" alt="ORING" />
+          <img width="100" src={defaults.logo} alt="ORING" />
         </div>
         <h2>Upravljanje sajtom</h2>
         <form

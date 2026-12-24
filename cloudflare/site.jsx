@@ -1,6 +1,7 @@
 import { useState as state, useEffect as effect, useRef } from "preact/hooks";
 import {
   languages,
+  defaults,
   keys,
   tr,
   ui,
@@ -201,6 +202,7 @@ export function Site({ c, lang, slug, sitekey, preview }) {
     </div>
   );
   const gallery = projects.length > 0;
+  const logo = c.logo === "/oring.webp" ? defaults.logo : c.logo;
   return (
     <div
       class={
@@ -213,8 +215,8 @@ export function Site({ c, lang, slug, sitekey, preview }) {
     >
       <header>
         <div class="wrap">
-          <A class={c.logo === "/oring.webp" ? "" : "customLogo"}>
-            <img alt="ORING" src={c.logo} />
+          <A class={logo === defaults.logo ? "wordmark" : "customLogo"}>
+            <img alt="ORING" src={logo} />
           </A>
           <nav id="nav" class={menu ? "open" : ""}>
             <A to="ponuda">{t("offer")}</A>

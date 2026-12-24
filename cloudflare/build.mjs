@@ -35,6 +35,7 @@ const add = (path, prefix) =>
 for (const file of ["app.js", "panel.js"]) add(file, dist);
 for (const file of ["base.css", "sw.js", "admin.webmanifest"]) add(file, "");
 for (const file of [
+  "oring.svg",
   "oring.webp",
   "favicon.svg",
   ...["foto", "font", "partneri"].flatMap((d) =>

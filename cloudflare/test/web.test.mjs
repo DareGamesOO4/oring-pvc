@@ -60,6 +60,9 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     (x) => x[1],
   );
   assert.equal(routes.length, 70);
+  const logo = await req(defaults.logo);
+  assert.match(logo.headers.get("Content-Type"), /^image\/svg\+xml/);
+  assert.equal(await logo.text(), readFileSync("../public/oring.svg", "utf8"));
   assert.deepEqual(
     products.map((p) => p.id),
     [
@@ -105,6 +108,7 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     const r = await req(path);
     assert.equal(r.status, 200, path);
     const html = await r.text();
+    assert.match(html, /<header>.*?<img[^>]*src="\/oring\.svg"/s, path);
     const [, lang, slug = ""] = path.split("/");
     for (const id of ["sigurnosna", "fasade"]) {
       if (slug === id || !slug || slug === "ponuda") {
