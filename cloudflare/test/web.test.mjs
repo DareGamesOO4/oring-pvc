@@ -59,7 +59,7 @@ test("all languages, catalog, route links, metadata and asset responses", async 
   const routes = [...xml.matchAll(/<loc>http:\/\/localhost(.*?)<\/loc>/g)].map(
     (x) => x[1],
   );
-  assert.equal(routes.length, 70);
+  assert.equal(routes.length, 75);
   const logo = await req(defaults.logo);
   assert.match(logo.headers.get("Content-Type"), /^image\/svg\+xml/);
   assert.equal(await logo.text(), readFileSync("../public/oring.svg", "utf8"));
@@ -91,6 +91,10 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     const hero = home.indexOf('class="hero"'),
       catalog = home.indexOf('id="ponuda"');
     assert.ok(hero >= 0 && hero < catalog);
+    assert.ok(home.slice(hero, catalog).includes(tr(ui.since, lang)));
+    assert.doesNotMatch(home.slice(hero, catalog), /Niš/);
+    assert.ok(home.includes('href="/' + lang + '/radovi"'));
+    assert.ok(home.includes(tr(ui.illustration, lang)));
     assert.doesNotMatch(home, /class="study"|<canvas/);
     assert.match(
       home.slice(hero, catalog),
@@ -116,6 +120,35 @@ test("all languages, catalog, route links, metadata and asset responses", async 
         assert.ok(html.includes('src="' + image + '"'), path);
       }
     }
+    if (slug === "radovi") {
+      assert.ok(html.includes(tr(ui.preparing, lang)));
+      assert.doesNotMatch(html, /class="group"/);
+    }
+    if (slug === "pvc") {
+      for (const model of ["Carisma", "Elegant", "Legend"])
+        assert.ok(html.includes(model));
+      assert.match(html, /70 mm/);
+      assert.match(html, /76 mm/);
+      assert.match(html, /80 mm/);
+      assert.doesNotMatch(html, /82 mm|Vision/);
+      for (const coefficient of ["1.3", "0.93", "0.92"])
+        assert.ok(
+          html.includes(
+            (lang === "en" ? coefficient : coefficient.replace(".", ",")) +
+              " W/(m²·K)",
+          ),
+        );
+    }
+    if (slug === "alu")
+      for (const model of ["H 5700", "T 6700", "T 7700", "PKS 6000"])
+        assert.ok(html.includes(model));
+    if (slug === "klizni") assert.doesNotMatch(html, /\b(PSK|HST)\b|90°/);
+    if (["pvc", "alu", "klizni"].includes(slug)) {
+      assert.match(html, /class="lever"/);
+      assert.doesNotMatch(html, /class="sky"/);
+      if (slug !== "klizni")
+        assert.equal(html.match(/class="hinges"/g)?.length, 2);
+    }
     const hasPhoto = ["sigurnosna", "fasade"].includes(slug);
     assert.equal(html.includes('class="photoDialog"'), hasPhoto, path);
     if (hasPhoto) assert.ok(html.includes(tr(ui.fullPhoto, lang)), path);
@@ -140,6 +173,15 @@ test("all languages, catalog, route links, metadata and asset responses", async 
     defaults.logo,
     defaults.hero,
     ...products.map((p) => p.image),
+    ...[
+      "carisma",
+      "elegant",
+      "legend",
+      "h5700",
+      "t6700",
+      "t7700",
+      "pks6000",
+    ].map((x) => "/profili/" + x + ".webp"),
   ]))
     assert.equal((await req(path)).status, 200, path);
   assert.equal((await req("/sr/not-found")).status, 404);
@@ -165,6 +207,8 @@ test("quick and detailed requests, duplicate retry, attachments and roles", asyn
       hardware: "0",
     },
     { id: "sigurnosna", size: "0" },
+    { id: "alu", brand: "0", profile: "4" },
+    { id: "pvc", profile: "2" },
   ]);
   const pdf = Buffer.concat([
     Buffer.from("%PDF-1.4\n"),
@@ -188,6 +232,9 @@ test("quick and detailed requests, duplicate retry, attachments and roles", asyn
   const [r] = a.leads;
   assert.match(r.openings[0], /111.5 × 152 cm.*6 komora.*MACO/);
   assert.match(r.openings[1], /90 × 202 cm/);
+  assert.match(r.openings[0], /Elegant 76 mm/);
+  assert.match(r.openings[2], /Aluris T 7700/);
+  assert.match(r.openings[3], /Legend 80 mm/);
   const resource = "/api/private/" + r.files[0];
   assert.equal((await req(resource)).status, 401);
   assert.equal((await req(resource, undefined, editor)).status, 403);
@@ -301,7 +348,11 @@ test("staged gallery assets and team access", async (t) => {
     200,
   );
   assert.equal((await req(url)).status, 200);
-  assert.equal((await req("/sr/radovi")).status, 200);
+  const gallery = await req("/sr/radovi");
+  assert.equal(gallery.status, 200);
+  const published = await gallery.text();
+  assert.ok(published.includes(c.projects[0].id));
+  assert.ok(!published.includes(tr(ui.preparing, "sr")));
   const data = { label: "example@example.org", role: "sales" };
   assert.equal((await req("/api/team", data, editor)).status, 403);
   const { key } = await (await req("/api/team", data, owner)).json();

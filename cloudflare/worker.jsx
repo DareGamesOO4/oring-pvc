@@ -94,7 +94,8 @@ async function handle(req, env, ctx) {
       "ponuda",
       "upit",
       ...items.map((x) => x.id),
-      ...(c.projects.length ? ["radovi", ...c.projects.map((x) => x.id)] : []),
+      "radovi",
+      ...c.projects.map((x) => x.id),
     ];
   if (path === "/sitemap.xml")
     return text(

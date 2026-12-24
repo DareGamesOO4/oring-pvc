@@ -6,6 +6,9 @@ import {
   tr,
   ui,
   swatches,
+  pvcProfiles,
+  aluProfiles,
+  isAlurisModel,
   catalog,
   palette,
 } from "./texts.js";
@@ -112,8 +115,7 @@ export function Site({ c, lang, slug, sitekey, preview }) {
       const lc = localStorage.lang ? l : navigator.language.split("-")[0];
       if (!preview && !slug && location.hash) {
         const legacy = {
-          proizvodi: "ponuda",
-          galerija: projects.length ? "radovi" : "ponuda",
+          galerija: "radovi",
           "o-nama": "o-nama",
           ponude: "upit",
           kontaktForma: "upit",
@@ -220,7 +222,7 @@ export function Site({ c, lang, slug, sitekey, preview }) {
           </A>
           <nav id="nav" class={menu ? "open" : ""}>
             <A to="ponuda">{t("offer")}</A>
-            {gallery && <A to="radovi">{t("work")}</A>}
+            <A to="radovi">{t("work")}</A>
             <A to="o-nama">{t("about")}</A>
             <a href="#kontakt" onClick={() => toggle(false)}>
               {t("contact")}
@@ -316,10 +318,21 @@ export function Site({ c, lang, slug, sitekey, preview }) {
         {!page && (
           <section class="hero" style={{ "--house": 'url("' + c.hero + '")' }}>
             <div class="wrap">
-              <div class="eyebrow">Niš · {t("since")}</div>
+              <div class="eyebrow">{t("since")}</div>
               <h1>{t("hero")}</h1>
               <div class="choices">
-                <a href="#ponuda">
+                <a
+                  href={link(l, "ponuda")}
+                  onClick={(e) => {
+                    if (e.ctrlKey || e.metaKey) return;
+                    e.preventDefault();
+                    const catalog = document.getElementById("ponuda");
+                    catalog.focus({ preventScroll: true });
+                    catalog.scrollIntoView({
+                      behavior: c.motion ? "auto" : "instant",
+                    });
+                  }}
+                >
                   {t("browse")}
                   <svg
                     aria-hidden="true"
@@ -332,12 +345,16 @@ export function Site({ c, lang, slug, sitekey, preview }) {
                     <path d="M12 3v17m-7-7 7 7 7-7" />
                   </svg>
                 </a>
+                <A to="radovi">
+                  {t("work")}
+                  {arrow}
+                </A>
               </div>
             </div>
           </section>
         )}
         {(!page || page === "ponuda") && (
-          <section class="wrap pad" id="ponuda">
+          <section class="wrap pad" id="ponuda" tabIndex={-1}>
             <Heading class="sectionTitle">{t("catalog")}</Heading>
             <div class="groups catalog">
               {items.map((x, i) => (
@@ -355,6 +372,7 @@ export function Site({ c, lang, slug, sitekey, preview }) {
                 </A>
               ))}
             </div>
+            <p class="imageNote">{t("illustration")}</p>
             {quoteButton}
           </section>
         )}
@@ -363,11 +381,12 @@ export function Site({ c, lang, slug, sitekey, preview }) {
             key={p.id}
             related={items.filter((x) => ["ulazna", "klizni"].includes(x.id))}
             {...{ p, t, name, quoteButton, A }}
+            lang={l}
             value={chosen[p.id] || {}}
             update={(v) => pick({ ...chosen, [p.id]: v })}
           />
         )}
-        {gallery && (!page || page === "radovi") && (
+        {((gallery && !page) || page === "radovi") && (
           <Gallery {...{ t, name, projects, A, items, page }} />
         )}
         {proj && <Project {...{ proj, t, name, A, quoteButton }} />}
@@ -529,7 +548,14 @@ export function title(c, l, slug) {
   );
 }
 function Options({ p, t, name, value, update, form = false }) {
-  const change = (k, v) => update({ ...value, [k]: v });
+  const change = (k, v) => {
+    const next = { ...value, [k]: v };
+    if (p.id === "alu" && isAlurisModel(next.profile)) {
+      if (k === "brand" && v !== "0") next.profile = "";
+      else next.brand = "0";
+    }
+    update(next);
+  };
   return (
     <div class="options">
       {Object.entries(p.fields).map(([k, opts]) => (
@@ -540,9 +566,15 @@ function Options({ p, t, name, value, update, form = false }) {
             onChange={(e) => change(k, e.target.value)}
           >
             <option value="">—</option>
-            {opts.map((opt, i) => (
-              <option value={String(i)}>{name(opt)}</option>
-            ))}
+            {opts.map(
+              (opt, i) =>
+                !(
+                  p.id === "alu" &&
+                  k === "profile" &&
+                  value.brand === "1" &&
+                  isAlurisModel(i)
+                ) && <option value={String(i)}>{name(opt)}</option>,
+            )}
           </select>
           {k === "finish" && (
             <div class="swatches">
@@ -639,29 +671,108 @@ function ProductPhoto({ p, title, t }) {
     </>
   );
 }
-function Product({ p, related, t, name, A, quoteButton, value, update }) {
+function Profiles({ id, t, name, lang }) {
+  const pvc = id === "pvc",
+    sliding = id === "klizni";
+  const list = pvc
+    ? pvcProfiles
+    : sliding
+      ? aluProfiles.filter((x) => x.file === "pks6000")
+      : aluProfiles;
+  const dialog = useRef();
+  const [active, show] = state(null);
+  function label(item) {
+    return item.model + (item.depth ? " · " + item.depth + " mm" : "");
+  }
+  function specs(item) {
+    return (
+      <>
+        <strong>{label(item)}</strong>
+        <span>{name(item.spec)}</span>
+        {item.uf && (
+          <span class="uf">
+            U<sub>f</sub> {lang === "en" ? item.uf : item.uf.replace(".", ",")}{" "}
+            W/(m²·K)
+          </span>
+        )}
+      </>
+    );
+  }
+  return (
+    <section class="profiles">
+      <h2>{t(pvc ? "pvcSystems" : "aluSystems")}</h2>
+      {list.map((item) => (
+        <button
+          type="button"
+          class="sectionRow"
+          key={item.file}
+          aria-haspopup="dialog"
+          onClick={() => {
+            show(item);
+            dialog.current.showModal();
+          }}
+        >
+          <img src={"/profili/" + item.file + ".webp"} alt="" loading="lazy" />
+          <span class="spec">{specs(item)}</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+            stroke-linecap="round"
+            role="img"
+            aria-label={t("sectionView")}
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6M7 10h6m-3-3v6" />
+          </svg>
+        </button>
+      ))}
+      {pvc && <p class="sub">{t("ufHelp")}</p>}
+      <dialog
+        ref={dialog}
+        class="sectionDialog"
+        aria-label={active ? label(active) : t("sectionView")}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current.close();
+        }}
+      >
+        {active && (
+          <figure>
+            <img src={"/profili/" + active.file + ".webp"} alt={active.model} />
+            <figcaption class="spec">
+              {specs(active)}
+              {active.note && <span>{name(active.note)}</span>}
+            </figcaption>
+          </figure>
+        )}
+        <button
+          type="button"
+          aria-label={t("close")}
+          onClick={() => dialog.current.close()}
+        >
+          ×
+        </button>
+      </dialog>
+    </section>
+  );
+}
+function Product({ p, lang, related, t, name, A, quoteButton, value, update }) {
   return (
     <section class="wrap pad">
       <A to="ponuda">← {t("catalog")}</A>
       <div class="product">
         <div>
           <ProductPhoto p={p} title={name(p.title)} t={t} />
-          <Demo {...{ p, t, value, update }} />
+          <Demo {...{ p, t, name, value, update }} />
         </div>
         <article>
           <h1 class="sectionTitle">{name(p.title)}</h1>
           <p>{name(p.body)}</p>
-          {p.id === "pvc" && (
-            <details>
-              <summary>{t("depth")}</summary>
-              {p.fields.profile.map((opt, i) => (
-                <p>
-                  {name(opt)}
-                  <br />
-                  <b>{i ? "76 / 80 / 82" : "70"} mm</b>
-                </p>
-              ))}
-            </details>
+          {["pvc", "alu", "klizni"].includes(p.id) && (
+            <Profiles id={p.id} {...{ t, name, lang }} />
           )}
           {p.id === "alu" && (
             <details>
@@ -738,7 +849,7 @@ function Product({ p, related, t, name, A, quoteButton, value, update }) {
     </section>
   );
 }
-function Demo({ p, t, value, update }) {
+function Demo({ p, t, name, value, update }) {
   const [step, move] = state("close"),
     id = p.id,
     kind = {
@@ -752,7 +863,38 @@ function Demo({ p, t, value, update }) {
       pvc: "window",
       alu: "window",
     }[id];
-  effect(() => move("close"), [kind]);
+  const timer = useRef();
+  const [requested, request] = state("close");
+  const [fromTilt, rememberTilt] = state(false);
+  effect(() => {
+    request("close");
+    rememberTilt(false);
+    move("close");
+    return () => clearTimeout(timer.current);
+  }, [kind]);
+  function operate(next, e) {
+    if (requested === next) return;
+    clearTimeout(timer.current);
+    request(next);
+    rememberTilt(step === "tilt");
+    // Reseat the sash before switching between turn/slide and tilt.
+    if (
+      step !== "close" &&
+      next !== "close" &&
+      !e.currentTarget.closest(".calm") &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      move("close");
+      timer.current = setTimeout(
+        () => move(next),
+        kind === "slide" && step === "open"
+          ? 1450
+          : kind === "slide"
+            ? 1070
+            : 980,
+      );
+    } else move(next);
+  }
   if (!kind) return null;
   let col =
     colors[swatches.indexOf(p.fields.finish?.[value.finish])] || "#e1e4e5";
@@ -760,28 +902,33 @@ function Demo({ p, t, value, update }) {
     <div class="demo">
       {id === "klizni" && (
         <div class="choiceset slideType">
-          {["PSK", "HST"].map((code, i) => (
+          {p.fields.how.map((code, i) => (
             <button
               type="button"
               key={code}
               aria-pressed={kind === (i ? "lift" : "slide")}
-              onClick={() => {
-                move("close");
-                update({ ...value, how: String(i) });
-              }}
+              onClick={() => update({ ...value, how: String(i) })}
             >
-              {code}
+              {name(code)}
             </button>
           ))}
         </div>
       )}
       <div
         key={kind}
-        class={"scene " + kind + " " + step + " " + id}
+        class={
+          "scene " +
+          kind +
+          " " +
+          step +
+          " " +
+          id +
+          (fromTilt && step === "close" ? " fromTilt" : "")
+        }
         aria-hidden="true"
         style={{ "--frame": col }}
       >
-        <div class="sky" />
+        {kind !== "window" && id !== "klizni" && <div class="sky" />}
         <div class="track">
           <span>
             {kind === "door" && (
@@ -791,9 +938,10 @@ function Demo({ p, t, value, update }) {
                 <i class="cylinder" />
               </>
             )}
-            {id === "klizni" && <i class="lever" />}
+            {(id === "klizni" || kind === "window") && <i class="lever" />}
+            {kind === "window" && <i class="hinges" />}
           </span>
-          <span />
+          <span>{kind === "window" && <i class="hinges" />}</span>
         </div>
       </div>
       {kind !== "fixed" && (
@@ -803,7 +951,11 @@ function Demo({ p, t, value, update }) {
             "open",
             ...(["slide", "window"].includes(kind) ? ["tilt"] : []),
           ].map((x) => (
-            <button onClick={() => move(x)} aria-pressed={step === x}>
+            <button
+              type="button"
+              onClick={(e) => operate(x, e)}
+              aria-pressed={requested === x}
+            >
               {t(x)}
             </button>
           ))}
@@ -816,6 +968,18 @@ function Gallery({ projects, t, name, A, items, page }) {
   const [prod, filter] = state(""),
     [kind, building] = state("");
   const Heading = page ? "h1" : "h2";
+  if (!projects.length)
+    return (
+      <section class="wrap pad upcoming">
+        <div class="eyebrow">{t("preparing")}</div>
+        <h1 class="sectionTitle">{t("work")}</h1>
+        <p>{t("projectIntro")}</p>
+        <A class="dial" to="ponuda">
+          {t("catalog")}
+          {arrow}
+        </A>
+      </section>
+    );
   const list = page
     ? projects.filter(
         (x) => (!prod || x.product === prod) && (!kind || x.kind === kind),

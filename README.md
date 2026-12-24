@@ -6,7 +6,7 @@ Aktivni sajt je u direktorijumu [cloudflare](cloudflare). Cloudflare Worker posl
 
 - Za prvu prijavu koristite privatni ključ. U odeljku **Tim** možete promeniti ključ vlasnika i napraviti posebne pristupe za prodaju i urednike. Ključ saradnika se prikazuje jednom. Promenom vlasničkog ključa zatvaraju se sve vlasničke sesije.
 - U odeljku **Upiti** otvorite broj upita, pregledajte mere, preuzmite priloge, promenite status ili izaberite štampanje u PDF. Za obaveštenja na iPhone-u prvo dodajte panel na početni ekran. Odjavom se odjavljujete i sa obaveštenja na tom uređaju.
-- U odeljku **Projekti** napravite projekat, dodajte fotografije koje smete da objavite i izaberite naslovnu. Za poređenje dodajte sliku pre radova kao prvu, a završeno stanje kao drugu. Označite dozvolu za prikaz. Galerija se pojavljuje kada postoji vidljiv projekat.
+- U odeljku **Projekti** napravite projekat, dodajte fotografije koje smete da objavite i izaberite naslovnu. Za poređenje dodajte sliku pre radova kao prvu, a završeno stanje kao drugu. Označite dozvolu za prikaz. Stranica **Odrađeni projekti** je uvek dostupna. Prvi vidljiv projekat zamenjuje poruku „U pripremi“ galerijom i dodaje odeljak sa radovima na početnu stranu.
 - U odeljcima **Tekstovi** i **Proizvodi** ručno unesite prevode ili zatražite predlog. Proverite mere, nazive, tvrdnje i svih pet jezičkih verzija. Dugme za predloge šalje samo izabrani tekst usluzi Workers AI. Ako polje prevoda ostane prazno, koristi se srpski.
 - Izaberite **Sačuvaj nacrt**, zatim **Pogledaj sajt** i **Objavi**. Vlasnik iz odeljka **Verzije** može učitati prethodnu objavu u nacrt i ponovo je objaviti. Nacrti i objave koriste zajedničke verzije za ceo tim.
 
@@ -15,6 +15,8 @@ Aktivni sajt je u direktorijumu [cloudflare](cloudflare). Cloudflare Worker posl
 Na početnoj strani nakon uvodne fotografije sledi deset kategorija proizvoda. Fotografije proizvoda služe kao ilustracije. Za završene projekte koristite odeljak **Projekti** sa sopstvenim fotografijama.
 
 - Tehnički opisi koriste ponudu firme ORING i materijale proizvođača [Deceuninck](https://www.deceuninck.hr/hr-hr/prozori/elegant-pvc-prozori.html), [MACO MULTI](https://www.maco.eu/en-GB/Products-Services/Window-solutions/Tilt-Turn), [Vorne za PVC](https://www.vorne.com.tr/en/products/pvc-window-systems/132) i [Vorne za ALU](https://www.vorne.com.tr/en/products/aluminum-window-systems-euro-channel/134). Podaci o dubinama, dihtung gumama, bojama i dimenzijama vrata odnose se na ponudu ORING-a.
+- Za preseke i vrednosti Uf korišćeni su [Pimapen Carisma 70, str. 2](https://image.egeprofil.com.tr/_tempPimapen/library/2026-05/9fdf7235-8141-4963-902f-7863e753d8ff.pdf), [katalog Carisma](https://www.pimapen.com.tr/en/window-and-door-systems/carisma), [Deceuninck Elegant Infinity 76 sa čeličnim ojačanjem](https://www.deceuninck.de/content/dam/deceuninck/germany/fenster/pdfs/230118_dec_elegant_fenster_infinity_76_A4.pdf) i [Egepen Deceuninck Legend 80](https://www.egepen.com.tr/legend-sistemi-42). Uf je koeficijent prolaza toplote kroz kombinaciju rama i krila u navedenoj izvedbi. Za ceo prozor određuje se Uw, koji zavisi i od stakla, dimenzija i spojeva.
+- Aluris preseci i opisi su iz tehničkih podataka za [H 5700](https://aluris.rs/aluris-h-5700/), [T 6700](https://aluris.rs/aluris-t-6700/), [T 7700](https://aluris.rs/aluris-t-7700/) i [PKS 6000](https://aluris.rs/aluris-pks-6000/). Slike se isporučuju lokalno iz direktorijuma `public/profili`.
 - Znakovi partnera učitavaju se lokalno. Izvori su [Deceuninck](https://www.deceuninck.co.uk/app/themes/deceuninck/dist/assets/images/logo.svg) uz oznaku Inoutic, [Aluris](https://aluris.rs/wp-content/uploads/2022/12/Logo-250.png), [Alumil](https://commons.wikimedia.org/wiki/File:Alumil_logo.jpg), [MACO](https://www.maco.eu/assets/img/logos/maco.svg) i [Vorne](https://www.vorne.com.tr/dosyalar/2022/4/logo-en-93818.svg). Žigovi pripadaju njihovim vlasnicima.
 - [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) koristi [SIL Open Font License](public/font/dmsans-licenca.txt).
 
@@ -29,7 +31,7 @@ npm test
 npm run dev
 ```
 
-Testovi pokrivaju svih 70 početnih ruta, D1 upise, privatne priloge, ponovljeno slanje, ovlašćenja, verzije, objavu galerije i ponašanje ako nedostaje Turnstile. Lokalni server sluša na 127.0.0.1:4198 i koristi prolaznu bazu sa izmišljenim nalozima iz simulator.mjs. Testni ključevi test-owner, test-editor i test-sales rade samo lokalno. Ne postavljajte LOCAL na javnom Worker-u.
+Testovi pokrivaju svih 75 početnih ruta, D1 upise, privatne priloge, ponovljeno slanje, ovlašćenja, verzije, objavu galerije i ponašanje ako nedostaje Turnstile. Lokalni server sluša na 127.0.0.1:4198 i koristi prolaznu bazu sa izmišljenim nalozima iz simulator.mjs. Testni ključevi test-owner, test-editor i test-sales rade samo lokalno. Ne postavljajte LOCAL na javnom Worker-u.
 
 ## Cloudflare izdanje
 

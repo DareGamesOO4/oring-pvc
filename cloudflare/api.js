@@ -4,6 +4,7 @@ import {
   keys,
   states,
   products,
+  isAlurisModel,
   catalog,
   ui,
   tr,
@@ -316,6 +317,7 @@ function details(r, c) {
     check(Number(v) > 0 && Number(v) <= 9999 && /^\d{1,4}(\.\d)?$/.test(v));
     return v;
   };
+  if (p.id === "alu" && isAlurisModel(r.profile)) check(r.brand === "0");
   const lines = [tr(p.title, "sr")];
   if (!p.fields.size && (r.width || r.height))
     lines.push((dim("width") || "?") + " × " + (dim("height") || "?") + " cm");

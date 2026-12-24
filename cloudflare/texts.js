@@ -10,11 +10,18 @@ export const tr = (s, l) =>
   s?.split("|")[keys.indexOf(l)] || s?.split("|")[0] || "";
 export const ui = {
   offer: "Ponuda|Products|Ponuda|Produkte|Prodotti",
-  work: "Naši radovi|Projects|Naši radovi|Projekte|Progetti",
+  work: "Odrađeni projekti|Completed projects|Izvedeni projekti|Referenzen|Progetti realizzati",
   about: "O nama|About us|O nama|Über uns|Chi siamo",
   contact: "Kontakt|Contact|Kontakt|Kontakt|Contatti",
-  hero: "PVC i ALU\nstolarija po meri|Bespoke windows & doors\nin PVC and aluminium|PVC i ALU\nstolarija po mjeri|Fenster und Türen\nnach Maß|Serramenti in PVC e\nalluminio su misura",
-  since: "Od 2001. godine|Since 2001|Od 2001. godine|Seit 2001|Dal 2001",
+  hero: "ALU i PVC\nstolarija po meri|Bespoke windows & doors\nin PVC and aluminium|PVC i ALU\nstolarija po mjeri|Fenster und Türen\nnach Maß|Serramenti in PVC e\nalluminio su misura",
+  since:
+    "Sa vama od 2001. godine|With you since 2001|S vama od 2001. godine|Seit 2001 für Sie da|Al vostro fianco dal 2001",
+  preparing:
+    "U pripremi|Coming soon|U pripremi|In Vorbereitung|In preparazione",
+  projectIntro:
+    "Ovde ćemo objaviti fotografije naših radova, sa kratkim opisom i lokacijom svakog projekta.|We’ll share photos of our completed projects here, with a short description and location for each one.|Ovdje ćemo objaviti fotografije naših radova s kratkim opisom i lokacijom svakog projekta.|Hier zeigen wir demnächst Fotos unserer Projekte mit einer kurzen Beschreibung und dem jeweiligen Standort.|Qui pubblicheremo le foto dei nostri lavori con una breve descrizione e la località di ogni progetto.",
+  illustration:
+    "Fotografije u ponudi služe kao ilustracija i ne prikazuju radove firme ORING.|The product photos are for illustration only and do not show ORING projects.|Fotografije u ponudi služe kao ilustracija i ne prikazuju radove tvrtke ORING.|Die Produktfotos dienen der Veranschaulichung und zeigen keine von ORING ausgeführten Arbeiten.|Le foto dei prodotti sono illustrative e non raffigurano lavori realizzati da ORING.",
   catalog:
     "Naša ponuda|Our range|Naša ponuda|Unser Sortiment|La nostra offerta",
   company:
@@ -74,6 +81,14 @@ export const ui = {
     "Prikaži Google mapu|Show Google map|Prikaži Google kartu|Google-Karte anzeigen|Mostra mappa Google",
   verify:
     "Provera u toku. Ako se ne završi, pozovite nas ili nam pišite na|Verifying. If verification stalls, call or email us at|Provjera traje. Ako se ne dovrši, nazovite ili pišite na|Prüfung läuft. Bei Problemen rufen Sie uns an oder schreiben Sie an|Verifica in corso. Se non termina, chiama o scrivi a",
+  pvcSystems:
+    "Deceuninck profili|Deceuninck profiles|Deceuninck profili|Deceuninck-Profile|Profili Deceuninck",
+  aluSystems:
+    "Aluris profili|Aluris profiles|Aluris profili|Aluris-Profile|Profili Aluris",
+  ufHelp:
+    "Uf pokazuje koliko toplote prolazi kroz ram i krilo. Niža vrednost znači bolju izolaciju. Vrednosti važe za prikazane preseke, a izolacija celog prozora zavisi i od stakla.|Uf measures heat transfer through the frame and sash. A lower value means better insulation. The figures are for the sections shown. The glazing also affects the performance of the whole window.|Uf označava prolazak topline kroz okvir i krilo. Niža vrijednost znači bolju izolaciju. Podaci se odnose na prikazane presjeke, a na izolaciju cijelog prozora utječe i staklo.|Uf beschreibt den Wärmedurchgang durch Rahmen und Flügel. Je niedriger der Wert, desto besser die Dämmung. Die Werte gelten für die gezeigten Querschnitte. Beim gesamten Fenster zählt auch die Verglasung.|Uf indica il passaggio di calore attraverso il telaio e l’anta. Più basso è il valore, migliore è l’isolamento. I dati si riferiscono alle sezioni illustrate. Anche il vetro incide sull’isolamento della finestra completa.",
+  sectionView:
+    "Uvećaj presek|Enlarge cross-section|Povećaj presjek|Querschnitt vergrößern|Ingrandisci la sezione",
   depth:
     "Ugradna dubina|Installation depth|Ugradbena dubina|Bautiefe|Profondità di posa",
   breakLabel:
@@ -132,6 +147,60 @@ export const swatches = [
   "Eloksirani aluminijum|Anodised aluminium|Eloksirani aluminij|Eloxiertes Aluminium|Alluminio anodizzato",
   "Braon|Brown|Smeđa|Braun|Marrone",
 ];
+const fiveChambers =
+  "5 komora · 2 dihtung gume|5 chambers · 2 seals|5 komora · 2 brtve|5 Kammern · 2 Dichtungen|5 camere · 2 guarnizioni";
+const sixChambers =
+  "6 komora · 3 dihtung gume|6 chambers · 3 seals|6 komora · 3 brtve|6 Kammern · 3 Dichtungen|6 camere · 3 guarnizioni";
+export const pvcProfiles = [
+  {
+    model: "Carisma",
+    file: "carisma",
+    depth: 70,
+    spec: fiveChambers,
+    uf: "1.3",
+    note: "Osnovni petokomorni sistem za prozore i balkonska vrata. Dihtung gume prate unutrašnju i spoljašnju ivicu rama.|A five-chamber system for windows and balcony doors with an inner and an outer seal.|Osnovni peterokomorni sustav za prozore i balkonska vrata s unutarnjom i vanjskom brtvom.|Fünfkammerprofil für Fenster und Balkontüren mit einer inneren und einer äußeren Dichtung.|Sistema a cinque camere per finestre e portefinestre con una guarnizione interna e una esterna.",
+  },
+  {
+    model: "Elegant",
+    file: "elegant",
+    depth: 76,
+    spec: sixChambers,
+    uf: "0.93",
+    note: "Savremen profil čistih linija. Treća dihtung guma u sredini profila dodatno štiti spoj rama i krila od prodora vazduha i vode.|A contemporary profile with clean lines. A third, central seal helps keep draughts and water out at the joint between frame and sash.|Suvremen profil čistih linija. Treća, srednja brtva dodatno štiti spoj okvira i krila od prodora zraka i vode.|Modernes Profil mit klaren Linien. Eine dritte, mittig angeordnete Dichtung schützt zwischen Rahmen und Flügel zusätzlich vor Zugluft und Wasser.|Profilo moderno dalle linee pulite. La terza guarnizione centrale limita le infiltrazioni di aria e acqua tra telaio e anta.",
+  },
+  {
+    model: "Legend",
+    file: "legend",
+    depth: 80,
+    spec: sixChambers,
+    uf: "0.92",
+    note: "Dublji profil sa srednjom dihtung gumom za prostorije u kojima su posebno važni toplotna izolacija i zaštita od buke.|A deeper profile with a central seal for rooms where thermal insulation and noise reduction are a priority.|Dublji profil sa srednjom brtvom za prostorije u kojima su posebno važni toplinska izolacija i zaštita od buke.|Tieferes Profil mit Mitteldichtung für Räume mit hohen Anforderungen an Wärme- und Schallschutz.|Profilo più profondo con guarnizione centrale per ambienti che richiedono un elevato isolamento termico e acustico.",
+  },
+];
+export const aluProfiles = [
+  {
+    model: "H 5700",
+    file: "h5700",
+    spec: "Profil širine 57 mm bez termo-prekida za unutrašnje pregrade, vrata i izloge.|A 57 mm profile without a thermal break for internal partitions, doors and shopfronts.|Profil širine 57 mm bez toplinskog prekida za unutarnje pregrade, vrata i izloge.|57 mm breites Profil ohne thermische Trennung für Innenwände, Türen und Schaufenster.|Profilo da 57 mm senza taglio termico per divisori interni, porte e vetrine.",
+  },
+  {
+    model: "T 6700",
+    file: "t6700",
+    spec: "Za prozore i vrata sa termo-prekidom od 24 mm. Poliamidne trake usporavaju prenos toplote kroz ram.|For windows and doors with a 24 mm thermal break. Polyamide strips reduce heat transfer through the frame.|Za prozore i vrata s toplinskim prekidom od 24 mm. Poliamidne trake smanjuju prijenos topline kroz okvir.|Für Fenster und Türen. 24 mm breite Polyamidstege reduzieren den Wärmedurchgang durch den Rahmen.|Per finestre e porte con taglio termico da 24 mm. Le barrette in poliammide riducono il passaggio di calore attraverso il telaio.",
+  },
+  {
+    model: "T 7700",
+    file: "t7700",
+    spec: "Poliamidne trake širine 34 mm i dodatne LDPE ispune ispod stakla za prozore i vrata sa pojačanom izolacijom.|34 mm polyamide strips and extra LDPE inserts beneath the glazing improve insulation in windows and doors.|Poliamidne trake širine 34 mm i dodatne LDPE ispune ispod stakla za prozore i vrata s pojačanom izolacijom.|34 mm breite Polyamidstege und zusätzliche LDPE-Einlagen unter dem Glas verbessern die Dämmung von Fenstern und Türen.|Barrette in poliammide da 34 mm e inserti aggiuntivi in LDPE sotto il vetro migliorano l’isolamento di porte e finestre.",
+  },
+  {
+    model: "PKS 6000",
+    file: "pks6000",
+    spec: "Podizno-klizni sistem za velike staklene površine. U zavisnosti od izvedbe, prima staklo težine do 400 kg.|A lift-and-slide system for large glazed openings. Supports glazing up to 400 kg depending on the configuration.|Podizno-klizni sustav za velike staklene površine. Ovisno o izvedbi, prima staklo težine do 400 kg.|Hebe-Schiebe-System für große Glasflächen. Je nach Ausführung sind Glasgewichte bis 400 kg möglich.|Sistema alzante scorrevole per grandi superfici vetrate, con vetri fino a 400 kg in base alla configurazione.",
+  },
+];
+// The first two ALU choices are generic and available for both brands.
+export const isAlurisModel = (index) => Number(index) >= 2;
 export const products = [
   {
     id: "pvc",
@@ -141,10 +210,12 @@ export const products = [
     body: "Belgijski Deceuninck ubrajamo u sam vrh ponude PVC profila. Kod njihovih prozora i balkonskih vrata posebno cenimo kako se elegantne linije profila uklapaju sa dobrom toplotnom i zvučnom izolacijom.\n\nU PVC profile ugrađujemo čelična ojačanja. Debljinu čelika određujemo prema dimenzijama i konstrukciji svakog otvora, kako bi ram i krilo imali potrebnu čvrstinu.|We rate Belgium’s Deceuninck among the finest PVC profile manufacturers. For windows and balcony doors, we value the way their elegant lines combine with effective thermal and acoustic insulation.\n\nWe reinforce our PVC profiles with steel. We select the steel thickness to suit the size and construction of each opening, giving both frame and sash the strength they need.|Belgijski Deceuninck ubrajamo u sam vrh ponude PVC profila. Kod prozora i balkonskih vrata posebno cijenimo sklad elegantnih linija te dobre toplinske i zvučne izolacije.\n\nU PVC profile ugrađujemo čelična ojačanja. Debljinu čelika određujemo prema dimenzijama i konstrukciji svakog otvora kako bi okvir i krilo imali potrebnu čvrstoću.|Für uns gehört das belgische Unternehmen Deceuninck zu den führenden Anbietern von Kunststoffprofilen. Bei Fenstern und Balkontüren schätzen wir die Verbindung eleganter Linien mit guter Wärme- und Schalldämmung.\n\nWir verstärken unsere Kunststoffprofile mit Stahl. Die Stahlstärke stimmen wir auf die Abmessungen und die Konstruktion jeder Öffnung ab. So erhalten Rahmen und Flügel die nötige Stabilität.|Consideriamo il marchio belga Deceuninck tra i migliori produttori di profili in PVC. Nelle finestre e portefinestre apprezziamo in particolare l’equilibrio tra linee eleganti e un buon isolamento termico e acustico.\n\nInseriamo rinforzi in acciaio nei profili in PVC. Scegliamo lo spessore dell’acciaio in base alle dimensioni e alla struttura di ogni vano per dare stabilità al telaio e all’anta.",
     image: "/foto/pvc.webp",
     fields: {
-      profile: [
-        "5 komora · 2 dihtung gume|5 chambers · 2 seals|5 komora · 2 brtve|5 Kammern · 2 Dichtungen|5 camere · 2 guarnizioni",
-        "6 komora · 3 dihtung gume|6 chambers · 3 seals|6 komora · 3 brtve|6 Kammern · 3 Dichtungen|6 camere · 3 guarnizioni",
-      ],
+      profile: pvcProfiles.map(({ model, depth, spec }) =>
+        spec
+          .split("|")
+          .map((detail) => model + " " + depth + " mm · " + detail)
+          .join("|"),
+      ),
       finish: [
         "Bela|White|Bijela|Weiß|Bianco",
         "Antracit|Anthracite|Antracit|Anthrazit|Antracite",
@@ -175,6 +246,7 @@ export const products = [
       profile: [
         "Topli · sa termo-prekidom|Thermally broken|Topli · s toplinskim prekidom|Thermisch getrennt|A taglio termico",
         "Hladni · bez termo-prekida|Non-thermally broken|Hladni · bez toplinskog prekida|Ungedämmt|A taglio freddo",
+        ...aluProfiles.map(({ model }) => "Aluris " + model),
       ],
       finish: [
         "Bela|White|Bijela|Weiß|Bianco",
@@ -212,13 +284,13 @@ export const products = [
     group: 0,
     title:
       "Klizni sistemi|Sliding systems|Klizni sustavi|Schiebesysteme|Sistemi scorrevoli",
-    body: "Klizna vrata i prozori povezuju dnevni boravak sa terasom ili dvorištem i ostavljaju više mesta za nameštaj uz otvor. Izrađujemo ih od PVC-a i aluminijuma.\n\nKod uskočno-kliznog sistema (PSK) krilo se najpre izvuče prema vama, zatim klizi u stranu. Možete ga otvoriti i na kip. Kod podizno-kliznog sistema (HST) podizanjem velike ručice za 90° oslobađate krilo koje zatim klizi pravo po šini.|Sliding windows and doors connect your living room with a terrace or garden, leaving more room for furniture nearby. We make them in PVC and aluminium.\n\nA tilt-and-slide sash (PSK) first moves towards you, then slides sideways. It also tilts for ventilation. On a lift-and-slide system (HST), the long handle lifts the sash onto its rollers so it slides straight along the track.|Klizna vrata i prozori povezuju dnevni boravak s terasom ili vrtom i ostavljaju više mjesta za namještaj. Izrađujemo ih od PVC-a i aluminija.\n\nKod otklopno-kliznog sustava (PSK) krilo se prvo izvuče prema vama, a zatim klizi u stranu. Možete ga otvoriti i na otklop. Kod podizno-kliznog sustava (HST) duga ručka rasterećuje krilo koje klizi ravno po vodilici.|Schiebefenster und -türen aus Kunststoff oder Aluminium verbinden Ihren Wohnraum mit der Terrasse oder dem Garten und lassen Platz für Möbel.\n\nBeim PSK-System bewegt sich der Flügel zuerst auf Sie zu und gleitet dann zur Seite. Zum Lüften lässt er sich kippen. Beim HST-System hebt der lange Griff den Flügel auf die Laufrollen. Er gleitet gerade auf der Schiene.|Finestre e porte scorrevoli in PVC o alluminio collegano il soggiorno alla terrazza o al giardino e lasciano spazio per i mobili.\n\nNel sistema PSK l’anta si sposta prima verso di voi, poi scorre di lato. Si può anche aprire a ribalta. Nel sistema alzante scorrevole HST il maniglione solleva l’anta sui carrelli e l’anta scorre in linea sul binario.",
+    body: "Klizna vrata i prozori povezuju dnevni boravak sa terasom ili dvorištem i ostavljaju više mesta za nameštaj uz otvor. Izrađujemo ih od PVC-a i aluminijuma.\n\nKod uskočno-kliznog sistema krilo se najpre izvuče prema vama, zatim klizi u stranu. Možete ga otvoriti i na kip. Kod podizno-kliznog sistema okrenete veliku ručicu za 180° nagore i krilo klizi pravo po šini.|Sliding windows and doors connect your living room with a terrace or garden, leaving more room for furniture nearby. We make them in PVC and aluminium.\n\nA tilt-and-slide sash first moves towards you, then slides sideways. It also tilts for ventilation. On a lift-and-slide system, the long handle lifts the sash onto its rollers so it slides straight along the track.|Klizna vrata i prozori povezuju dnevni boravak s terasom ili vrtom i ostavljaju više mjesta za namještaj. Izrađujemo ih od PVC-a i aluminija.\n\nKod otklopno-kliznog sustava krilo se prvo izvuče prema vama, a zatim klizi u stranu. Možete ga otvoriti i na otklop. Kod podizno-kliznog sustava duga ručka rasterećuje krilo koje klizi ravno po vodilici.|Schiebefenster und -türen aus Kunststoff oder Aluminium verbinden Ihren Wohnraum mit der Terrasse oder dem Garten und lassen Platz für Möbel.\n\nBeim Parallel-Schiebe-Kipp-System bewegt sich der Flügel zuerst auf Sie zu und gleitet dann zur Seite. Zum Lüften lässt er sich kippen. Beim Hebe-Schiebe-System hebt der lange Griff den Flügel auf die Laufrollen. Er gleitet gerade auf der Schiene.|Finestre e porte scorrevoli in PVC o alluminio collegano il soggiorno alla terrazza o al giardino e lasciano spazio per i mobili.\n\nNel sistema scorrevole a ribalta l’anta si sposta prima verso di voi, poi scorre di lato. Si può anche aprire a ribalta. Nel sistema alzante scorrevole il maniglione solleva l’anta sui carrelli e l’anta scorre in linea sul binario.",
     image: "/foto/klizni.webp",
     fields: {
       material: ["PVC", "ALU"],
       how: [
-        "PSK · Uskočno-klizni|PSK · Tilt and slide|PSK · Otklopno-klizni|PSK · Parallel-Schiebe-Kipp|PSK · Scorrevole a ribalta",
-        "HST · Podizno-klizni|HST · Lift and slide|HST · Podizno-klizni|HST · Hebeschiebe|HST · Alzante scorrevole",
+        "Uskočno-klizni|Tilt and slide|Otklopno-klizni|Parallel-Schiebe-Kipp|Scorrevole a ribalta",
+        "Podizno-klizni|Lift and slide|Podizno-klizni|Hebeschiebe|Alzante scorrevole",
       ],
       layers: [
         "Dvoslojno|Double|Dvoslojno|Zweifach|Doppio",

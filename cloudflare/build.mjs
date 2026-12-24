@@ -38,7 +38,7 @@ for (const file of [
   "oring.svg",
   "oring.webp",
   "favicon.svg",
-  ...["foto", "font", "partneri"].flatMap((d) =>
+  ...["foto", "font", "partneri", "profili"].flatMap((d) =>
     readdirSync("../public/" + d)
       .filter((x) => /\.(webp|woff|png|svg)$/.test(x))
       .map((x) => d + "/" + x),
